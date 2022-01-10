@@ -1,0 +1,1 @@
+Please submit any bugs and feature requests (including for clarification in the documentation) via Github ([here](https://github.com/usuaero/MachLine/issues)). Bugs and feature requests sent directly to the developers will be ignored.
