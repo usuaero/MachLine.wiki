@@ -1,21 +1,4 @@
-Welcome to the MachLine wiki!
-
-```
-            /
-           /
-          /
-         /          ____
-        /          /   /
-       /          /   /
-      /      TriPan (c) 2021 USU Aerolab
-     / _________/___/_______________
-    ( (__________________________
-     \          \   \
-      \          \   \
-       \          \   \
-        \          \___\
-         \
-```
+![](supersonic wing body mesh.png)
 
 MachLine (Multi-order Approach to Calculating High-speed Linear Aerodynamics) is a modern, unstructured, subsonic/supersonic flow solver currently being developed by the AeroLab. It is a linear panel method based on the Prandtl-Glauert equation. MachLine will implement many features not available in legacy compressible panel methods, such as unstructured meshes, iterative matrix solvers, automatic wake modelling, low-order singularity distributions, and more.
 
