@@ -8,10 +8,10 @@ MachLine is under active development and is not yet fully capable. We anticipate
 
 [Installation](Installation)
 
-[Running MachLine](Running MachLine)
+[Running MachLine](Running-MachLine)
 
-[Input File Structure](Input File Structure)
+[Input File Structure](Input-File-Structure)
 
-[Common Issues](Common Issues)
+[Common Issues](Common-Issues)
 
 [Support](Support)
