@@ -37,7 +37,7 @@ example_input.json
 ```
 
 ## Input Specification
-As shown above, MachLine input files have four main parts: flow, geometry, solver, and output. We will describe each of these and the options available in turn. The order in which these are specified in the input file is arbitrary.
+As shown above, MachLine input files have four main parts: flow, geometry, solver, and output. We will describe each of these and the options available in turn. The order in which these are specified in the input file is arbitrary. For nested settings, if the parent is not specified, then all its children will adopt the default values.
 
 ### Flow
 The flow section describes the freestream flow into which the mesh is inserted. It is structured as follows:
@@ -74,6 +74,7 @@ The geometry section tells MachLine where the mesh is stored and how it should b
             "source" : <ORDER>
         },
         "wake_model": {
+            "wake_present" : <TRUE OR FALSE>,
             "append_wake" : <TRUE OR FALSE>,
             "wake_shedding_angle": <ANGLE>,
             "trefftz_distance": <DISTANCE>,
@@ -95,9 +96,10 @@ The available options for each of these parameters are as follows:
 | doublet | integer | no | 1 | 1 | Order of the polynomial distribution of doublet strength across each panel. |
 | source | integer | no | 0 | 0 | Order of the polynomial distribution of source strength across each panel. |
 | wake_model | | no | | | |
-| append_wake | logical | no | true, false | true | Whether or not a wake should be automatically added to the mesh. Note that MachLine does not recognize externally-generated meshes. This can be turned off for known nonlifting flows or for supersonic flows with only supersonic trailing edges. |
+| wake_present | logical | no | true, false | true | Whether a wake should be assumed present. May be set to false for known nonlifting flows. However, it is typically best to leave this set to true. This should be left as true for supersonic flows where the wake does not influence the solution, as it will ensure that the doublet strength is discontinuous at edges where the wake is shed. |
+| append_wake | logical | no | true, false | value of wake_present | Whether or not a wake should be explicitly added to the mesh. For supersonic flows where it is known the wake will not influence the solution, this may be set to false. In all other cases or if in doubt, it is best to let this be the default. |
 | wake_shedding_angle | float | no | 0.0-180.0 | 90.0 | Maximum allowable flow-turning angle (in degrees) between two panels. If the angle between any two panels exceeds this value, then wake panels will be shed from the common edge. |
-| trefftz_distance | float | no | non-negative | 100.0 | Distance from the mesh origin at which the wake terminates. |
+| trefftz_distance | float | no | non-negative | 100.0 or mesh-dependent | Distance from the mesh origin at which the wake terminates. In the case of supersonic flows, the default value for this parameter is the distance to the most-downstream point of the mesh. |
 | N_panels | integer | no | non-negative | 20 | Half the number of panels distributed streamwise from each wake-shedding edge to model the wake. This is half the number of panels in each strip of the wake because the wake mesh is structured while MachLine implements only triangular panels. |
 | reference | | no | | | |
 | area | float | no | non-negative | 1.0 | Reference area for non-dimensionalizing reported aerodynamic coefficients. |
