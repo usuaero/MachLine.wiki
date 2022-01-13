@@ -1,5 +1,3 @@
-This is how you install MachLine.
-
 # Prerequisites
 * A Fortran compiler. We have developed MachLine using gfortran on Linux. No other compilers have been tested.
 * We recommend ParaView for data visualization. It can be downloaded [here](https://www.paraview.org).

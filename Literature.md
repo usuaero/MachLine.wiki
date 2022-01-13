@@ -5,3 +5,5 @@ MachLine is the product of decades of research into high-speed aerodynamics and 
 The following sources deal specifically with the development of MachLine itself:
 
 * Goates, C. and Hunsaker, D., "Development of a Subsonic-Supersonic, Unstructured Panel Method," AIAA SciTech Conference, San Diego, CA, 2022. (Note the pilot code is referred to in this work as TriPan. The name was changed after publication to avoid confusion with a separate aerodynamic code.)
+
+While not a good introduction, the following sources were relied upon heavily during the development of MachLine:
