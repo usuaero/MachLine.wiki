@@ -100,7 +100,7 @@ The available options for each of these parameters are as follows:
 | append_wake | logical | no | true, false | value of wake_present | Whether or not a wake should be explicitly added to the mesh. For supersonic flows where it is known the wake will not influence the solution, this may be set to false. In all other cases or if in doubt, it is best to let this be the default. |
 | wake_shedding_angle | float | no | 0.0-180.0 | 90.0 | Maximum allowable flow-turning angle (in degrees) between two panels. If the angle between any two panels exceeds this value, then wake panels will be shed from the common edge. |
 | trefftz_distance | float | no | non-negative | 100.0 or mesh-dependent | Distance from the mesh origin at which the wake terminates. In the case of supersonic flows, the default value for this parameter is the distance to the most-downstream point of the mesh. |
-| N_panels | integer | no | non-negative | 20 | Half the number of panels distributed streamwise from each wake-shedding edge to model the wake. This is half the number of panels in each strip of the wake because the wake mesh is structured while MachLine implements only triangular panels. |
+| N_panels | integer | no | non-negative | 1 | Half the number of panels distributed streamwise from each wake-shedding edge to model the wake. This is half the number of panels in each strip of the wake because the wake mesh is structured while MachLine implements only triangular panels. |
 | reference | | no | | | |
 | area | float | no | non-negative | 1.0 | Reference area for non-dimensionalizing reported aerodynamic coefficients. |
 
