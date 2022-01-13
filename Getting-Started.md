@@ -1,0 +1,1 @@
+To get started with MachLine, first visit the [Installation](Installation) page. You can then check out [Running MachLine](Running-MachLine) for instructions on how to run your cases. You can also look at some of the example input files stored in ```examples/```.
