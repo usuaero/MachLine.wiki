@@ -91,6 +91,13 @@ The available options for each of these parameters are as follows:
 | Key | Value Type | Required? | Allowable Values | Default Value | Description |
 | --- | ---------- | --------- | ---------------- | ------------- | ----------- |
 | file | string | yes | arbitrary | N/A | Path to the mesh file (relative to the current working directory, not the location of the MachLine executable). The allowable mesh file types are described in [Meshes](Meshes). |
-| singularity_order | dictionary | no | N/A | N/A | Container. |
+| singularity_order | | no | | | |
 | doublet | integer | no | 1 | 1 | Order of the polynomial distribution of doublet strength across each panel. |
 | source | integer | no | 0 | 0 | Order of the polynomial distribution of source strength across each panel. |
+| wake_model | | no | | | |
+| append_wake | logical | no | true, false | true | Whether or not a wake should be automatically added to the mesh. Note that MachLine does not recognize externally-generated meshes. This can be turned off for known nonlifting flows or for supersonic flows with only supersonic trailing edges. |
+| wake_shedding_angle | float | no | 0.0-180.0 | 90.0 | Maximum allowable flow-turning angle (in degrees) between two panels. If the angle between any two panels exceeds this value, then wake panels will be shed from the common edge. |
+| trefftz_distance | float | no | non-negative | 100.0 | Distance from the mesh origin at which the wake terminates. |
+| N_panels | integer | no | non-negative | 20 | Half the number of panels distributed streamwise from each wake-shedding edge to model the wake. This is half the number of panels in each strip of the wake because the wake mesh is structured while MachLine implements only triangular panels. |
+| reference | | no | | | |
+| area | float | no | non-negative | 1.0 | Reference area for non-dimensionalizing reported aerodynamic coefficients. |
