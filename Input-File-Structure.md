@@ -37,7 +37,7 @@ example_input.json
 ```
 
 ## Input Specification
-As shown above, MachLine input files have four main parts: flow, geometry, solver, and output. We will describe each of these and the options available in turn.
+As shown above, MachLine input files have four main parts: flow, geometry, solver, and output. We will describe each of these and the options available in turn. The order in which these are specified in the input file is arbitrary.
 
 ### Flow
 The flow section describes the freestream flow into which the mesh is inserted. It is structured as follows:
@@ -55,8 +55,42 @@ The flow section describes the freestream flow into which the mesh is inserted. 
 ```
 The available options for each of these parameters are as follows:
 
-| Key | Value Type | Required? | Default Value | Description |
-| --- | ---------- | --------- | ------------- | ----------- |
-| freestream_velocity | list of floats | yes | N/A | Oncoming freestream velocity described in the mesh coordinate system. |
-| gamma | float | no | 1.4 | Freestream ratio of specific heats. |
-| freestream_mach_number | float | no | 0.0 | Freestream Mach number. From this and the freestream velocity, MachLine will infer the freestream speed of sound and all other relevant flow variables. |
+| Key | Value Type | Required? | Allowable Values | Default Value | Description |
+| --- | ---------- | --------- | ---------------- | ------------- | ----------- |
+| freestream_velocity | list of floats | yes | arbitrary | N/A | Oncoming freestream velocity described in the mesh coordinate system. |
+| gamma | float | no | arbitrary | 1.4 | Freestream ratio of specific heats. |
+| freestream_mach_number | float | no | non-negative | 0.0 | Freestream Mach number. From this and the freestream velocity, MachLine will infer the freestream speed of sound and all other relevant flow variables. |
+
+### Geometry
+The geometry section tells MachLine where the mesh is stored and how it should be treated. It is structured as follows:
+
+```json
+{
+    ...
+    "geometry": {
+        "file": <PATH TO MESH FILE>,
+        "singularity_order" : {
+            "doublet" : <ORDER>,
+            "source" : <ORDER>
+        },
+        "wake_model": {
+            "append_wake" : <TRUE OR FALSE>,
+            "wake_shedding_angle": <ANGLE>,
+            "trefftz_distance": <DISTANCE>,
+            "N_panels": <NUMBER OF WAKE PANELS>
+        },
+        "reference": {
+            "area": <AREA>
+        }
+    },
+    ...
+}
+```
+The available options for each of these parameters are as follows:
+
+| Key | Value Type | Required? | Allowable Values | Default Value | Description |
+| --- | ---------- | --------- | ---------------- | ------------- | ----------- |
+| file | string | yes | arbitrary | N/A | Path to the mesh file (relative to the current working directory, not the location of the MachLine executable). The allowable mesh file types are described in [Meshes](Meshes). |
+| singularity_order | dictionary | no | N/A | N/A | Container. |
+| doublet | integer | no | 1 | 1 | Order of the polynomial distribution of doublet strength across each panel. |
+| source | integer | no | 0 | 0 | Order of the polynomial distribution of source strength across each panel. |
