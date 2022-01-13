@@ -101,3 +101,7 @@ The available options for each of these parameters are as follows:
 | N_panels | integer | no | non-negative | 20 | Half the number of panels distributed streamwise from each wake-shedding edge to model the wake. This is half the number of panels in each strip of the wake because the wake mesh is structured while MachLine implements only triangular panels. |
 | reference | | no | | | |
 | area | float | no | non-negative | 1.0 | Reference area for non-dimensionalizing reported aerodynamic coefficients. |
+
+## Solver
+
+## Output
