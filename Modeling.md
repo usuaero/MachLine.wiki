@@ -10,3 +10,10 @@ Within MachLine, wakes are generated automatically, but the user has some freedo
 In supersonic flows, influences do not propagate upstream. Thus, in many cases, it is unnecessary to explicitly model the wake (for example, on a single straight wing with supersonic trailing edges). In this case, however, the doublet strength still must be discontinuous along edges from which the wake is shed, even though the wake itself is not present. This may be affected by specifying in the input file that a wake is present but it is not to be appended.
 
 How all this is done is described [here](Input-File-Structure#Geometry).
+
+## Formulations
+There are multiple different ways or formulations in which the mass-flux boundary condition may be enforced in potential flow methods, several of which are implemented in MachLine.
+
+### Morino Formulation
+
+### Source-Free Formulation
