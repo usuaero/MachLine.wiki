@@ -9,11 +9,13 @@ Within MachLine, wakes are generated automatically, but the user has some freedo
 
 In supersonic flows, influences do not propagate upstream. Thus, in many cases, it is unnecessary to explicitly model the wake (for example, on a single straight wing with supersonic trailing edges). In this case, however, the doublet strength still must be discontinuous along edges from which the wake is shed, even though the wake itself is not present. This may be affected by specifying in the input file that a wake is present but it is not to be appended.
 
-How all this is done is described [here](Input-File-Structure#Geometry).
+How exactly MachLine models the wake is set in the input file, described [here](Input-File-Structure#Geometry).
 
 ## Formulations
-There are multiple different ways or formulations in which the mass-flux boundary condition may be enforced in potential flow methods, several of which are implemented in MachLine.
+There are multiple different ways or formulations in which the mass-flux boundary condition may be enforced in potential flow methods, several of which are implemented in MachLine. The formulation is specified in the input file, described [here](Input-File-Structure#Solver).
 
 ### Morino Formulation
+With the Morino formulation, the inner perturbation potential is chosen to be zero. From this, the source strengths are calculated explicitly as a function of the freestream velocity to satisfy the zero mass-flux boundary condition. A set of control points is then placed within the body and the doublet strengths are solved for such that the perturbation potential at each of these control points is zero.
 
 ### Source-Free Formulation
+With the source-free formulation, the inner total potential is chosen to be zero. The choice means that the source strengths are all zero, meaning source contributions never have to be calculated. As with the Morino formulation, a set of control points is placed within the body and the doublet strengths are solved for such that the total potential at each of these control points is zero.
