@@ -1,5 +1,7 @@
 [Home](Home)
 
+[Capabilities](Capabilities)
+
 [Getting Started](Getting-Started)
 
 [Installation](Installation)
