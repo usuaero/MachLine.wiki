@@ -6,4 +6,4 @@ MachLine (Multi-order Approach to Calculating High-speed Linear Aerodynamics) is
 
 MachLine is under active development and is not yet fully capable. We anticipate development to be completed sometime in the summer of 2023.
 
-Wondering where to begin? [Getting Started](Getting Started) is a great place to go for new users. [Modeling](Modeling) will describe a lot of the high-level aspects of using MachLine. [Capabilities](Capabilities) will list for you the current capabilities of MachLine.
+Wondering where to begin? [Getting Started](Getting-Started) is a great place to go for new users. [Modeling](Modeling) will describe a lot of the high-level aspects of using MachLine. [Capabilities](Capabilities) will list for you the current capabilities of MachLine.
