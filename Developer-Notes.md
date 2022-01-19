@@ -1,3 +1,44 @@
 Here, we will document the inner workings of MachLine. Unfortunately, I don't think this will ever be comprehensive. However, this, along with the code comments, should ease the learning curve for new developers.
 
 At this point, we don't have any plan for implementing community development. Development efforts will remain in-house for the time being.
+
+## General Development Philosophy
+MachLine is:
+
+* Object-oriented
+* Well-commented
+* Easily-extensible
+* Modular
+
+## Source Code Exposition
+On each of the following pages, we've tried to make notes about each of the modules present in the MachLine source code. The source code is divided between the ```src/``` and ```common/``` directories. The idea is to keep code unique to MachLine in ```src/``` and more generally-usable code in ```common/```.
+
+### ```src/```
+[Main Program](main)
+
+[Panel Solver Module](panel_solver)
+
+[Surface Mesh Module](surface_mesh)
+
+[Panel Module](panel)
+
+[Edge Module](edge)
+
+[Vertex Module](vertex)
+
+[Flow Module](flow)
+
+[Wake Mesh Module](wake_mesh)
+
+[VTK Module](vtk)
+
+### ```common/```
+[Helper Module](helpers)
+
+[JSON Module](json)
+
+[JSON Extension Module](json_xtnsn)
+
+[Linked List Module](linked_list)
+
+[Math Module](math)
