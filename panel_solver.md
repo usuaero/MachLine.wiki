@@ -1,0 +1,1 @@
+The panel solver module (```panel_solver_mod```) is contained in ```panel_solver.f95```. It contains the ```panel_solver``` type and all its bound procedures.

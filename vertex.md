@@ -1,0 +1,1 @@
+The vertex module (```vertex_mod```) is contained in ```vertex.f95```. It stores the ```vertex``` type and its bound procedures. ```vertex``` stores all the information for a given mesh vertex, such as its location, the lengths of edges adjacent to it, the approximate surface normal vector, etc.

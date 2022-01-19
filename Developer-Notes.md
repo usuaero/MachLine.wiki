@@ -5,7 +5,7 @@ At this point, we don't have any plan for implementing community development. De
 ## General Development Philosophy
 MachLine is:
 
-* Object-oriented
+* Object-oriented (using type-bound procedures)
 * Well-commented
 * Easily-extensible
 * Modular

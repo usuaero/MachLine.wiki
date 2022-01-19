@@ -1,0 +1,1 @@
+The edge module (```edge_mod```) is contained in ```edge.f95```. It stores the type ```edge``` and its bound procedures. ```edge``` has very few bound procedures and is mostly a container class. It gives relevant information concerning the junction of two panels.
