@@ -28,6 +28,9 @@ example_input.json
     "solver": {
         "formulation": "morino"
     },
+    "post_processing" : {
+        "pressure_rule" : "incompressible"
+    },
     "output": {
         "body_file": "swept_wing_result.vtk",
         "wake_file": "wake_result.vtk",
@@ -37,7 +40,7 @@ example_input.json
 ```
 
 ## Input Specification
-As shown above, MachLine input files have four main parts: flow, geometry, solver, and output. We will describe each of these and the options available in turn. The order in which these are specified in the input file is arbitrary. For nested settings, if the parent is not specified, then all its children will adopt the default values.
+As shown above, MachLine input files have five main parts: flow, geometry, solver, post-processing and output. We will describe each of these and the options available in turn. **Each of these sections must be listed in the input file and in the order given here.** For nested settings (such as the wake model under geometry), if a parent is not specified, then all its children will adopt the default values.
 
 ### Flow
 The flow section describes the freestream flow into which the mesh is inserted. It is structured as follows:
