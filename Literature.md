@@ -1,4 +1,8 @@
-MachLine is the product of decades of research into high-speed aerodynamics and boundary element methods. We would be amiss to acknowledge the incredible contributions made by countless women and men who have contributed to this field since Ludwig Prandtl first started delving into the world of supersonic flow. Truly, we stand on the shoulders of giants. Since MachLine builds on a long legacy of linear panel methods, we here present a number of relevant sources which will give the user insight into the workings of panel methods. A good introduction is:
+MachLine is the product of decades of research into high-speed aerodynamics and boundary element methods. We would be amiss to acknowledge the incredible contributions made by countless women and men who have contributed to this field since Ludwig Prandtl first started delving into the world of supersonic flow. Truly, we stand on the shoulders of giants. Since MachLine builds on a long legacy of linear panel methods, we here present a number of relevant sources which will give the user insight into the workings of panel methods. An excellent introduction to the aerodynamic and mathematical theory behind compressible panel methods is:
+
+* Ward, G. N., *Linearized Theory of Steady High-Speed Flow,* Cambridge University Press, 1955.
+
+A good introduction to linear panel methods is:
 
 * Erickson, L., "Panel Methods: An Introduction," NASA Technical Paper 2995, 1990.
 

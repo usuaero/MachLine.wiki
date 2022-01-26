@@ -1,0 +1,1 @@
+The MachLine program is contained in ```main.f95```. It reads in the input, distributes relevant information to various objects, and directs these classes to execute necessary calculations in the correct order. The main program should be as simple and sequential as possible.
