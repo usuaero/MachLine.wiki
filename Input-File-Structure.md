@@ -129,7 +129,18 @@ The available options for these parameters are as follows:
 | control_point_offset | float | no | positive | 1e-5 | Distance at which control points are to be offset from the body surface. The direction of offset is dependent upon the formulation. As such, this value should always be positive. |
 
 ## Post-Processing
-This is where subsonic pressure corrections will be specified. There is currently no post-processing capability in MachLine.
+This is where pressure calculations are specified. It is structured as follows:
+
+```json
+{
+...
+    "post_processing" : {
+    },
+...
+}
+```
+
+This section must be included, even though it currently serves no purpose. Functionality will be added as development continues.
 
 ## Output
 The output section tells MachLine where to store the solver results. It is structured as follows:
