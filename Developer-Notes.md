@@ -44,4 +44,4 @@ On each of the following pages, we've tried to make notes about each of the modu
 [Math Module](math)
 
 ## Unit Testing
-For notes on the unit tests, see [Unit Tests](unit_tests).
+MachLine utilizes unit tests for ensuring proper function of the code upon new installation. These tests are also implemented for regression testing. For notes on the unit tests, see [Unit Tests](Unit-Tests).
