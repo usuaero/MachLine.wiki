@@ -42,3 +42,6 @@ On each of the following pages, we've tried to make notes about each of the modu
 [Linked List Module](linked_list)
 
 [Math Module](math)
+
+## Unit Testing
+For notes on the unit tests, see [Unit Tests](unit_tests).
