@@ -60,7 +60,6 @@ The flow section describes the freestream flow into which the mesh is inserted. 
 
 ```json
 {
-...
     "flow" : {
         "freestream_velocity" : [<X VELOCITY>, <Y VELOCITY>, <Z VELOCITY>],
         "gamma" : <GAMMA>,
@@ -166,8 +165,7 @@ The output section tells MachLine where to store the solver results. It is struc
         "wake_file": <PATH TO FILE>,
         "control_point_file": <PATH TO FILE>,
         "report_file" : <PATH TO FILE>
-    },
-...
+    }
 }
 ```
 
