@@ -23,5 +23,11 @@ With the source-free formulation, the inner total potential is chosen to be zero
 ## Matrix Solvers
 
 ## Pressure Rules
-MachLine is capable of using various approaches when calculating the pressure distribution over a given mesh.
+MachLine is capable of using various approaches when calculating the pressure distribution over a given mesh. The incompressible rule must be ran with the other pressure rules deselected; however, if the incompressible rule is deselected, all other pressure rules may be ran together, and the results will all be output to the identified location.
+
+With the incompressible rule, the flow is assumed to be incompressible which has shown to have small effects on the results when the Mach number is less than 0.3.
+
+Several subsonic pressure corrections are implemented in MachLine. The current options available are the Prandtl-Glauert, Karman-Tsien, and Laitone corrections. These corrections all solve the flow as being incompressible and then alter the results afterwards by applying correction factors. These correction factors implement a coordinate transformation using a 'correction Mach number' and the incompressible pressure coefficient solutions.
+
+All other pressure rules have been shown to produce valid predictions of flow in subsonic and supersonic flow regimes. The subsonic results have shown to be more accurate than the subsonic pressure corrections discussed in the previous paragraph.
 
