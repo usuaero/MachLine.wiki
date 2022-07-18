@@ -29,6 +29,8 @@ MachLine has two direct solvers built in: LU decomposition ("LU" in the input) a
 ### Iterative Solvers
 MachLine has two iterative solvers built in: block-Jacobi ("BJAC" in the input) and block-symmetric-successive-overrelaxation ("BSOR" in the input). These are standard block-iterative methods which provide an approximate solution to the linear system of equations. However, for large systems of equations, they are much faster than direct methods.
 
+In testing MachLine, we have found that these iterative solvers perform well for nonlifting flows (i.e. no wake). However, for flows where wakes are present, they fail to converge to an acceptable level of error. As such, we recommend caution when using these iterative methods.
+
 ## Pressure Rules
 MachLine is capable of using various approaches when calculating the pressure distribution over a given mesh. The incompressible rule must be ran with the other pressure rules deselected; however, if the incompressible rule is deselected, all other pressure rules may be ran together, and the results will all be output to the identified location.
 
