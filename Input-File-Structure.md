@@ -29,7 +29,18 @@ example_input.json
         "formulation": "morino"
     },
     "post_processing" : {
-        "incompressible_rule" : True
+        "pressure_for_forces": "prandtl-glauert",
+        "pressure_rules": {
+            "incompressible": true,
+            "isentropic": false,
+            "second-order": false
+        },
+        "subsonic_pressure_correction": {
+            "correction_mach_number": 0.8399,
+            "prandtl-glauert": true,
+            "karman-tsien": true,
+            "laitone": true
+        }
     },
     "output": {
         "body_file": "swept_wing_result.vtk",
@@ -84,6 +95,7 @@ The geometry section tells MachLine where the mesh is stored and how it should b
 ...
     "geometry": {
         "file": <PATH TO MESH FILE>,
+        "mirror_about" : <MIRROR PLANE>,
         "singularity_order" : {
             "doublet" : <ORDER>,
             "source" : <ORDER>
@@ -107,6 +119,7 @@ The available options for each of these parameters are as follows:
 | Key | Value Type | Required? | Allowable Values | Default Value | Description |
 | --- | ---------- | --------- | ---------------- | ------------- | ----------- |
 | file | string | yes | arbitrary | N/A | Path to the mesh file (relative to the current working directory, not the location of the MachLine executable). The allowable mesh file types are described in [Meshes](Meshes). |
+| mirror_about | string | no | xy, xz, yz | | Allows the geometry to be mirrored about one of the cardinal coordinate planes within MachLine so that the user only has to input half of the mesh. This also leads to computational savings in some cases. |
 | singularity_order | | no | | | |
 | doublet | integer | no | 1 | 1 | Order of the polynomial distribution of doublet strength across each panel. |
 | source | integer | no | 0 | 0 | Order of the polynomial distribution of source strength across each panel. |
@@ -126,8 +139,16 @@ The solver section specifies how MachLine is to solve for the source and doublet
 {
 ...
     "solver": {
-        "formulation": <FORMULATION>,
-        "control_point_offset" : <DISTANCE>
+        "formulation" : <FORMULATION>,
+        "control_point_offset" : <DISTANCE>,
+        "run_checks" : <TRUE OR FALSE>,
+        "matrix_solver" : <SOLVER>,
+        "relaxation" : <RELAXATION FACTOR>,
+        "tolerance" : <TERMINATION TOLERANCE>,
+        "block_size" : <BLOCK SIZE>,
+        "max_iterations" : <MAXIMUM SOLVER ITERATIONS>,
+        "preconditioner" : <PRECONDITIONING METHOD>,
+        "write_A_and_b" : <TRUE OR FALSE>
     },
 ...
 }
@@ -139,6 +160,15 @@ The available options for these parameters are as follows:
 | --- | ---------- | --------- | ---------------- | ------------- | ----------- |
 | formulation | string | no | morino, source-free | morino | Specifies the formulation which is to be used for enforcing boundary conditions. You can learn more about these formulations [here](Modeling#Formulations). |
 | control_point_offset | float | no | positive | 1e-5 | Distance at which control points are to be offset from the body surface. The direction of offset is dependent upon the formulation. As such, this value should always be positive. |
+| run_checks | logical | no | true, false | false | Specifies whether certain checks as to the solvability of the specified problem are to be made. Useful when debugging. |
+| matrix_solver | string | no | LU, BJAC, BSOR, PURC | LU | Specifies which matrix solver is to be used for solving the linear system of equations. You can learn more about these matrix solvers [here](Modeling#Matrix Solvers). |
+| relaxation | float | no | 0.0 < relaxation < 2.0 | 0.5 | Relaxation factor used in the iterative matrix solvers. |
+| tolerance | float | no | arbitrary | 1e-10 | Norm of the residual at which the iterative matrix solvers will terminate. |
+| block_size | integer | no | arbitrary | 100 | Block size for performing block iterative matrix solvers. |
+| max_iterations | integer | no | arbitrary | 1000 | Maximum number of iterations for the iterative matrix solvers. |
+| precondition | string | no | NONE, DIAG | NONE | Specifies the preconditioning method to use on the linear system. DIAG will precondition the system with the diagonal elements of A. |
+| write_A_and_b | logical | no | true, false | false | If set to true, MachLine will write out the linear system to the files "A_mat.txt" and "b_vec.txt". Useful when debugging. |
+
 
 ## Post-Processing
 This is where pressure calculations are specified. It is structured as follows:
@@ -147,12 +177,28 @@ This is where pressure calculations are specified. It is structured as follows:
 {
 ...
     "post_processing" : {
+        "pressure_rules": {
+            "incompressible": true,
+            "isentropic": false,
+            "second-order": false
+        },
+        "subsonic_pressure_correction": {
+            "correction_mach_number": 0.8399,
+            "prandtl-glauert": true,
+            "karman-tsien": true,
+            "laitone": true
+        },
+        "pressure_for_forces": "prandtl-glauert"
     },
 ...
 }
 ```
 
-This section must be included, even though it currently serves no purpose. Functionality will be added as development continues.
+| Key | Value Type | Required? | Allowable Values | Default Value | Description |
+| --- | ---------- | --------- | ---------------- | ------------- | ----------- |
+| pressure_rules | | no | | | See [Pressure Rules](Modeling#Pressure Rules). |
+| incompressible | logical | no | true, false | true if M=0, false otherwise | Whether the incompressible pressure rule is to be used for surface pressure calculations. |
+| pressure_for_forces | string | no | incompressible, isentropic, slender-body, second-order, linear, prandtl-glauert, karman-tsien, laitone | Varies | Specifies which pressure is to be used for total force integration. The default is the highest-order pressure rule which has been specified for the given freestream condition. |
 
 ## Output
 The output section tells MachLine where to store the solver results. It is structured as follows:
