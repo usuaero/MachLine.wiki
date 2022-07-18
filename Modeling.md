@@ -19,3 +19,7 @@ With the Morino formulation, the inner perturbation potential is chosen to be ze
 
 ### Source-Free Formulation
 With the source-free formulation, the inner total potential is chosen to be zero. The choice means that the source strengths are all zero, meaning source contributions never have to be calculated. As with the Morino formulation, a set of control points is placed within the body and the doublet strengths are solved for such that the total potential at each of these control points is zero.
+
+## Matrix Solvers
+
+## Pressure Rules
