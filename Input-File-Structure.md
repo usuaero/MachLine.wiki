@@ -207,7 +207,7 @@ This is where pressure calculations are specified. It is structured as follows:
 | prandtl-glauert | logical | no | true, false | false | Whether to use the Prandtl-Glauert rule to correct pressure coefficients for compressibility. |
 | karman-tsien | logical | no | true, false | false | Whether to use the Karman-Tsien rule to correct pressure coefficients for compressibility. |
 | laitone | logical | no | true, false | false | Whether to use the Laitone rule to correct pressure coefficients for compressibility. |
-| pressure_for_forces | string | no | incompressible, isentropic, slender-body, second-order, linear, prandtl-glauert, karman-tsien, laitone | Varies | Specifies which pressure is to be used for total force integration. The default is the highest-order pressure rule which has been specified for the given freestream condition. |
+| pressure_for_forces | string | no | incompressible, isentropic, slender-body, second-order, linear, prandtl-glauert, karman-tsien, laitone | Varies | Specifies which pressure is to be used for total force integration. The default is the highest-order pressure rule which has been specified for the given freestream condition. See [Pressure Rules](Modeling#Pressure_Rules). |
 
 ## Output
 The output section tells MachLine where to store the solver results. It is structured as follows:
@@ -237,7 +237,7 @@ The available options for these parameters are as follows:
 | wake_file | string | no | arbitrary | none | File location where the wake mesh results should be stored. If not given, wake mesh results will not be stored. |
 | control_point_file | string | no | arbitrary | none | File location where the control point results should be stored. If not given, control point results will not be stored. |
 | mirrored_control_point_file | string | no | arbitrary | none | File location where the mirrored control point results should be stored. If not given, mirrored control point results will not be stored. |
-| report_file | string | no | arbitrary | none | File location where a report on the output of the solver will be stored. If not given, a report will not be generated.
+| report_file | string | no | arbitrary | none | File location where a report on the output of the solver will be stored. If not given, a report will not be generated. **Must have the .json extension.** |
 
 All these should be paths to the desired file relative to the current working directory, not the location of the MachLine executable.
 
