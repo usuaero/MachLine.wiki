@@ -21,6 +21,13 @@ With the Morino formulation, the inner perturbation potential is chosen to be ze
 With the source-free formulation, the inner total potential is chosen to be zero. The choice means that the source strengths are all zero, meaning source contributions never have to be calculated. As with the Morino formulation, a set of control points is placed within the body and the doublet strengths are solved for such that the total potential at each of these control points is zero.
 
 ## Matrix Solvers
+Application of the Morino or source-free formulation results in the formation of a linear system of equations, the solution of which entirely specifies the flow about the configuration. This linear system may be solved using a variety of matrix solvers. Those implemented in MachLine are described here. Broadly, we may subdivide them into direct and iterative solvers.
+
+### Direct Solvers
+MachLine has two direct solvers built in: LU decomposition ("LU" in the input) and Purcell's method ("PURC" in the input). Both use partial pivoting for numerical stability. Direct solvers provide an "exact" solution to the linear system of equations. However, they do so at the expense of computation time. Both LU decomposition and Purcell's method have O(N^3) complexity, making them particularly time-consuming for meshes with large numbers of panels.
+
+### Iterative Solvers
+MachLine has two iterative solvers built in: block-Jacobi ("BJAC" in the input) and block-symmetric-successive-overrelaxation ("BSOR" in the input). These are standard block-iterative methods which provide an approximate solution to the linear system of equations. However, for large systems of equations, they are much faster than direct methods.
 
 ## Pressure Rules
 MachLine is capable of using various approaches when calculating the pressure distribution over a given mesh. The incompressible rule must be ran with the other pressure rules deselected; however, if the incompressible rule is deselected, all other pressure rules may be ran together, and the results will all be output to the identified location.
