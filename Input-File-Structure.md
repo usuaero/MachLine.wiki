@@ -161,7 +161,7 @@ The available options for these parameters are as follows:
 | formulation | string | no | morino, source-free | morino | Specifies the formulation which is to be used for enforcing boundary conditions. You can learn more about these formulations [here](Modeling#Formulations). |
 | control_point_offset | float | no | positive | 1e-5 | Distance at which control points are to be offset from the body surface. The direction of offset is dependent upon the formulation. As such, this value should always be positive. |
 | run_checks | logical | no | true, false | false | Specifies whether certain checks as to the solvability of the specified problem are to be made. Useful when debugging. |
-| matrix_solver | string | no | LU, BJAC, BSOR, PURC | LU | Specifies which matrix solver is to be used for solving the linear system of equations. You can learn more about these matrix solvers [here](Modeling#Matrix Solvers). |
+| matrix_solver | string | no | LU, BJAC, BSOR, PURC | LU | Specifies which matrix solver is to be used for solving the linear system of equations. You can learn more about these matrix solvers [here](Modeling#Matrix_Solvers). |
 | relaxation | float | no | 0.0 < relaxation < 2.0 | 0.5 | Relaxation factor used in the iterative matrix solvers. |
 | tolerance | float | no | arbitrary | 1e-10 | Norm of the residual at which the iterative matrix solvers will terminate. |
 | block_size | integer | no | arbitrary | 100 | Block size for performing block iterative matrix solvers. |
@@ -196,7 +196,7 @@ This is where pressure calculations are specified. It is structured as follows:
 
 | Key | Value Type | Required? | Allowable Values | Default Value | Description |
 | --- | ---------- | --------- | ---------------- | ------------- | ----------- |
-| pressure_rules | | no | | | See [Pressure Rules](Modeling#Pressure Rules). |
+| pressure_rules | | no | | | See [Pressure Rules](Modeling#Pressure_Rules). |
 | incompressible | logical | no | true, false | true if M=0, false otherwise | Whether the incompressible pressure rule is to be used for surface pressure calculations. |
 | pressure_for_forces | string | no | incompressible, isentropic, slender-body, second-order, linear, prandtl-glauert, karman-tsien, laitone | Varies | Specifies which pressure is to be used for total force integration. The default is the highest-order pressure rule which has been specified for the given freestream condition. |
 
