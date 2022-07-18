@@ -23,3 +23,5 @@ With the source-free formulation, the inner total potential is chosen to be zero
 ## Matrix Solvers
 
 ## Pressure Rules
+MachLine is capable of using various approaches when calculating the pressure distribution over a given mesh.
+
