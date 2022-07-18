@@ -216,11 +216,12 @@ The output section tells MachLine where to store the solver results. It is struc
 {
 ...
     "output": {
-        "body_file": <PATH TO FILE>,
-        "mirrored_body_file": <PATH TO FILE>,
-        "wake_file": <PATH TO FILE>,
-        "control_point_file": <PATH TO FILE>,
-        "mirrored_control_point_file": <PATH TO FILE>,
+        "verbose" : <TRUE OR FALSE>,
+        "body_file" : <PATH TO FILE>,
+        "mirrored_body_file" : <PATH TO FILE>,
+        "wake_file" : <PATH TO FILE>,
+        "control_point_file" : <PATH TO FILE>,
+        "mirrored_control_point_file" : <PATH TO FILE>,
         "report_file" : <PATH TO FILE>
     }
 }
@@ -230,6 +231,7 @@ The available options for these parameters are as follows:
 
 | Key | Value Type | Required? | Allowable Values | Default Value | Description |
 | --- | ---------- | --------- | ---------------- | ------------- | ----------- |
+| verbose | logical | no | true, false | false | Whether solver messages should be written to the terminal during execution. |
 | body_file | string | no | arbitrary | none | File location where the surface mesh results should be stored. If not given, surface mesh results will not be stored. |
 | mirrored_body_file | string | no | arbitrary | none | File location where the mirrored surface mesh results should be stored.  If not given, mirrored surface mesh results will not be stored. |
 | wake_file | string | no | arbitrary | none | File location where the wake mesh results should be stored. If not given, wake mesh results will not be stored. |
