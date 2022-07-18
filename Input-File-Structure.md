@@ -29,7 +29,7 @@ example_input.json
         "formulation": "morino"
     },
     "post_processing" : {
-        "pressure_rule" : "incompressible"
+        "incompressible_rule" : True
     },
     "output": {
         "body_file": "swept_wing_result.vtk",
