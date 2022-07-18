@@ -198,6 +198,15 @@ This is where pressure calculations are specified. It is structured as follows:
 | --- | ---------- | --------- | ---------------- | ------------- | ----------- |
 | pressure_rules | | no | | | See [Pressure Rules](Modeling#Pressure_Rules). |
 | incompressible | logical | no | true, false | true if M=0, false otherwise | Whether the incompressible pressure rule is to be used for surface pressure calculations. |
+| isentropic | logical | no | true, false | true if M>0, false otherwise | Whether the isentropic pressure rule is to be used for surface pressure calculations. |
+| second-order | logical | no | true, false | false | Whether the second-order pressure rule is to be used for surface pressure calculations. |
+| slender-body | logical | no | true, false | false | Whether the slender-body pressure rule is to be used for surface pressure calculations. |
+| linear | logical | no | true, false | false | Whether the linear pressure rule is to be used for surface pressure calculations. |
+| subsonic_pressure_corrections | | no | | | |
+| correction_mach_number | float | no | >=0.0 | 0.0 | Freestream Mach number used to correct incompressible pressure coefficients for compressibility. |
+| prandtl-glauert | logical | no | true, false | false | Whether to use the Prandtl-Glauert rule to correct pressure coefficients for compressibility. |
+| karman-tsien | logical | no | true, false | false | Whether to use the Karman-Tsien rule to correct pressure coefficients for compressibility. |
+| laitone | logical | no | true, false | false | Whether to use the Laitone rule to correct pressure coefficients for compressibility. |
 | pressure_for_forces | string | no | incompressible, isentropic, slender-body, second-order, linear, prandtl-glauert, karman-tsien, laitone | Varies | Specifies which pressure is to be used for total force integration. The default is the highest-order pressure rule which has been specified for the given freestream condition. |
 
 ## Output
@@ -208,8 +217,10 @@ The output section tells MachLine where to store the solver results. It is struc
 ...
     "output": {
         "body_file": <PATH TO FILE>,
+        "mirrored_body_file": <PATH TO FILE>,
         "wake_file": <PATH TO FILE>,
         "control_point_file": <PATH TO FILE>,
+        "mirrored_control_point_file": <PATH TO FILE>,
         "report_file" : <PATH TO FILE>
     }
 }
@@ -219,11 +230,15 @@ The available options for these parameters are as follows:
 
 | Key | Value Type | Required? | Allowable Values | Default Value | Description |
 | --- | ---------- | --------- | ---------------- | ------------- | ----------- |
-| body_file | string | no | arbitrary | none | File location where the surface mesh results should be stored. This should be a path to the desired file relative to the current working directory, not the location of the MachLine executable. If not given, surface mesh results will not be stored. |
-| wake_file | string | no | arbitrary | none | File location where the wake mesh results should be stored. This should be a path to the desired file relative to the current working directory, not the location of the MachLine executable. If not given, wake mesh results will not be stored. |
-| control_point_file | string | no | arbitrary | none | File location where the control point results should be stored. This should be a path to the desired file relative to the current working directory, not the location of the MachLine executable. If not given, control point results will not be stored. |
-| retport_file | string | no | arbitrary | none | File location where a report on the output of the solver will be stored. This should be a path to the desired file relative to the current working directory, not the location of the MachLine executable. If not given, a report will not be generated.
+| body_file | string | no | arbitrary | none | File location where the surface mesh results should be stored. If not given, surface mesh results will not be stored. |
+| mirrored_body_file | string | no | arbitrary | none | File location where the mirrored surface mesh results should be stored.  If not given, mirrored surface mesh results will not be stored. |
+| wake_file | string | no | arbitrary | none | File location where the wake mesh results should be stored. If not given, wake mesh results will not be stored. |
+| control_point_file | string | no | arbitrary | none | File location where the control point results should be stored. If not given, control point results will not be stored. |
+| mirrored_control_point_file | string | no | arbitrary | none | File location where the mirrored control point results should be stored. If not given, mirrored control point results will not be stored. |
+| report_file | string | no | arbitrary | none | File location where a report on the output of the solver will be stored. If not given, a report will not be generated.
 
-These outputs are generated after the solver finishes exectution, and will give the pressure, doublet strength, source strength, and velocity distributions on the mesh. However, if the solver fails to execute and a wake file or control point file are specified, the MachLine will still output the wake and/or control point geometries to the specified files. This allows the user to inspect the wake mesh and control point locations generated by MachLine and discover potential causes for solver failure.
+All these should be paths to the desired file relative to the current working directory, not the location of the MachLine executable.
+
+These outputs are generated after the solver finishes exectution, and will give the pressure, doublet strength, source strength, and velocity distributions on the mesh. However, if the solver fails to execute and a body, wake, or control point file are specified, the MachLine will still output these geometries to the specified files. This allows the user to inspect the meshes parsed/generated by MachLine and discover potential causes for solver failure.
 
 If any of these file locations is specified, MachLine will delete any existing files with the same name before writing new data, even if there is no data to write. For example, suppose the user has specified a wake file output as "wake.vtk". From a previous run, there is already a file in the current working directory called "wake.vtk". On this run, whether or not a wake is automatically generated, "wake.vtk" will be deleted. If a wake is automatically generated, then an entirely new file will be written. Do not reuse output file names unless you are fine with all old data being lost.
