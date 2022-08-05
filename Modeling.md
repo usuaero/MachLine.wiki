@@ -1,4 +1,4 @@
-This page discusses some aspects of flow modeling using panel methods
+This page discusses some aspects of flow modeling using MachLine.
 
 ## Wakes
 Wakes are sheets of vorticity shed aft of lifting surfaces. In potential flow, wakes are sheets of varying doublet strength (vorticity) representing the inviscid limit of the true viscous wake shed by the lifting surface. This shed vorticity is responsible for downwash on the lifting surface, which reduces lift and produces induced drag.
