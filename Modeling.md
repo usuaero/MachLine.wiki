@@ -12,13 +12,13 @@ In supersonic flows, influences do not propagate upstream. Thus, in many cases, 
 How exactly MachLine models the wake is set in the input file, described [here](Input-File-Structure#Geometry).
 
 ## Formulations
-There are multiple different ways or formulations in which the mass-flux boundary condition may be enforced in potential flow methods, several of which are implemented in MachLine. The formulation is specified in the input file, described [here](Input-File-Structure#Solver).
+There are many formulations for enforcing the zero-normal-mass-flux boundary condition in panel methods. Two have been implemented in MachLine: the Morino and source-free formulations. The formulation is specified in the input file, described [here](Input-File-Structure#Solver).
 
 ### Morino Formulation
 With the Morino formulation, the inner perturbation potential is chosen to be zero. From this, the source strengths are calculated explicitly as a function of the freestream velocity to satisfy the zero mass-flux boundary condition. A set of control points is then placed within the body and the doublet strengths are solved for such that the perturbation potential at each of these control points is zero.
 
 ### Source-Free Formulation
-With the source-free formulation, the inner total potential is chosen to be zero. The choice means that the source strengths are all zero, meaning source contributions never have to be calculated. As with the Morino formulation, a set of control points is placed within the body and the doublet strengths are solved for such that the total potential at each of these control points is zero.
+With the source-free formulation, the inner total potential is chosen to be zero. The choice means that the source strengths are all zero, meaning source contributions never have to be calculated. As with the Morino formulation, a set of control points is placed within the body and the doublet strengths are solved for such that the total potential inside the configuration will result in zero mass flux on the boundary.
 
 ## Matrix Solvers
 Application of the Morino or source-free formulation results in the formation of a linear system of equations, the solution of which entirely specifies the flow about the configuration. This linear system may be solved using a variety of matrix solvers. Those implemented in MachLine are described here. Broadly, we may subdivide them into direct and iterative solvers.
@@ -32,9 +32,14 @@ MachLine has two iterative solvers built in: block-Jacobi ("BJAC" in the input) 
 In testing MachLine, we have found that these iterative solvers perform well for nonlifting flows (i.e. no wake). However, for flows where wakes are present, they fail to converge to an acceptable level of error. As such, we recommend caution when using these iterative methods.
 
 ## Pressure Rules
-MachLine is capable of using various approaches when calculating the pressure distribution over a given mesh. The incompressible rule must be ran with the other pressure rules deselected; however, if the incompressible rule is deselected, all other pressure rules may be ran together, and the results will all be output to the identified location.
+MachLine is capable of calculating surface pressures using various formulas. This is because of the many different ways in which Bernoulli's equation may be written and approximated. The available rules are as follow:
 
-With the incompressible rule, the flow is assumed to be incompressible which has shown to have small effects on the results when the Mach number is less than 0.3. For Mach numbers greater than or equal to 0.3, you can select a subsonic pressure correction to account for compressibility in the flow. Several subsonic pressure corrections are implemented in MachLine. The current options available are the Prandtl-Glauert, Karman-Tsien, and Laitone corrections. These corrections all solve the flow as being incompressible and then alter the results afterwards by applying correction factors. These correction factors implement a coordinate transformation using a 'correction Mach number' and the incompressible pressure coefficient solutions. You can select any and all of these pressure corrections and MachLine will output the results from each selected pressure correction to the identified location.
+| Rule | Description |
+| Incompressible | This is the classic, exact pressure coefficient formula based on the assumption that the freestream Mach number is zero. It may not be selected if the freestream Mach number is set to greater than zero. |
+| Isentropic | This is another exact formula, except it allows for a non-zero Mach number. It may not be selected if the freestream Mach number is set to zero. |
+| Second-Order | This pressure rule is based on the quadratic approximation to Bernoulli's equation. It may be selected for all freestream Mach numbers. |
+| Slender-Body | This is the same as the second-order rule, except that the square of the x perturbation velocity is assumed to be negligible. It may be selected for all freestream Mach numbers. |
+| Linear | This rule drops all nonlinear terms from the second-order rule. It may be selected for all freestream Mach numbers. |
 
-All other pressure rules have been shown to produce valid predictions of flow in subsonic and supersonic flow regimes. The subsonic results have shown to be more accurate than the subsonic pressure corrections discussed in the previous paragraph.
+Several subsonic pressure corrections are also implemented in MachLine. The current options available are the Prandtl-Glauert, Karman-Tsien, and Laitone corrections. These corrections all solve the flow as being incompressible (freestream Mach number is zero) and then alter the results afterwards by applying correction factors. These correction factors implement a coordinate transformation using a 'correction Mach number' and the incompressible pressure coefficient solutions. You can select any and all of these pressure corrections and MachLine will output the results from each selected pressure correction to the identified location. Note that we do not consider these pressure corrections to be as accurate as modeling the subsonic flow directly and calculating the pressure coefficient using one of the rules described above.
 
