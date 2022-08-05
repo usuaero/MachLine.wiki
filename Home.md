@@ -1,5 +1,5 @@
 <p class='aligncenter' >
-<img src="supersonic wing body mesh.png" width=400 />
+<img src="cool_supersonic_configuration_filtered.png" width=400 />
 <p/>
 
 MachLine (Multi-order Approach to Calculating High-speed Linear Aerodynamics) is a modern, unstructured, subsonic/supersonic flow solver currently being developed by the [AeroLab](aerolab.usu.edu). It is a linear panel method based on the Prandtl-Glauert equation. MachLine will implement many features not available in legacy compressible panel methods, such as unstructured meshes, iterative matrix solvers, automatic wake modelling, variable-order singularity distributions, and more.
