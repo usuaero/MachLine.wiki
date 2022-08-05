@@ -35,6 +35,7 @@ In testing MachLine, we have found that these iterative solvers perform well for
 MachLine is capable of calculating surface pressures using various formulas. This is because of the many different ways in which Bernoulli's equation may be written and approximated. The available rules are as follow:
 
 | Rule | Description |
+| ---- | ----------- |
 | Incompressible | This is the classic, exact pressure coefficient formula based on the assumption that the freestream Mach number is zero. It may not be selected if the freestream Mach number is set to greater than zero. |
 | Isentropic | This is another exact formula, except it allows for a non-zero Mach number. It may not be selected if the freestream Mach number is set to zero. |
 | Second-Order | This pressure rule is based on the quadratic approximation to Bernoulli's equation. It may be selected for all freestream Mach numbers. |
