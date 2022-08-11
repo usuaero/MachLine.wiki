@@ -34,13 +34,14 @@ In testing MachLine, we have found that these iterative solvers perform well for
 ## Pressure Rules
 MachLine is capable of calculating surface pressures using various formulas. This is because of the many different ways in which Bernoulli's equation may be written and approximated. The available rules are as follow:
 
-| Rule | Description |
-| ---- | ----------- |
-| Incompressible | This is the classic, exact pressure coefficient formula based on the assumption that the freestream Mach number is zero. It may not be selected if the freestream Mach number is set to greater than zero. |
-| Isentropic | This is another exact formula, except it allows for a non-zero Mach number. It may not be selected if the freestream Mach number is set to zero. |
-| Second-Order | This pressure rule is based on the quadratic approximation to Bernoulli's equation. It may be selected for all freestream Mach numbers. |
-| Slender-Body | This is the same as the second-order rule, except that the square of the x perturbation velocity is assumed to be negligible. It may be selected for all freestream Mach numbers. |
-| Linear | This rule drops all nonlinear terms from the second-order rule. It may be selected for all freestream Mach numbers. |
+| Rule | VTK Tag | Description |
+| ---- | ------- | ----------- |
+| Incompressible | C_p_inc | This is the classic, exact pressure coefficient formula based on the assumption that the freestream Mach number is zero. It may not be selected if the freestream Mach number is set to greater than zero. |
+| Isentropic | C_p_ise | This is another exact formula, except it allows for a non-zero Mach number. It may not be selected if the freestream Mach number is set to zero. |
+| Second-Order | C_p_2nd | This pressure rule is based on the quadratic approximation to Bernoulli's equation. It may be selected for all freestream Mach numbers. |
+| Slender-Body | C_p_sln | This is the same as the second-order rule, except that the square of the x perturbation velocity is assumed to be negligible. It may be selected for all freestream Mach numbers. |
+| Linear | C_p_lin | This rule drops all nonlinear terms from the second-order rule. It may be selected for all freestream Mach numbers. |
 
 Several subsonic pressure corrections are also implemented in MachLine. The current options available are the Prandtl-Glauert, Karman-Tsien, and Laitone corrections. These corrections all solve the flow as being incompressible (freestream Mach number is zero) and then alter the results afterwards by applying correction factors. These correction factors implement a coordinate transformation using a 'correction Mach number' and the incompressible pressure coefficient solutions. You can select any and all of these pressure corrections and MachLine will output the results from each selected pressure correction to the identified location. Note that we do not consider these pressure corrections to be as accurate as modeling the subsonic flow directly and calculating the pressure coefficient using one of the rules described above.
 
+In the VTK file created by MachLine, these pressures are labeled as C_p_pg (Prandtl-Glauert correction), C_p_kt (Karman-Tsien correction), and C_p_lai (Laitone correction).
