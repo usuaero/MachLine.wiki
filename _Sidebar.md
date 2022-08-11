@@ -14,7 +14,7 @@
 
 [Input File Structure](Input-File-Structure)
 
-[Output](Outputs)
+[Outputs](Outputs)
 
 [Literature](Literature)
 
