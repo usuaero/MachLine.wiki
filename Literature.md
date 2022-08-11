@@ -21,7 +21,7 @@ The following sources deal specifically with the development of MachLine itself:
 
 * Goates, C., Houser, A., and Hunsaker, D., "Implementation of MachLine: A Subsonic-Supersonic, Unstructured Panel Method," SciTech Forum, AIAA, National Harbor, MD, 2023 (under review).
 
-*Houser, A. M., Goates, C. D., and Hunsaker, D. F., "Evaluation of the MachLine Subsonic-Supersonic Panel Code Against Experimental Results." SciTech Forum, AIAA, National Harbor, MD, 2023 (under review).
+* Houser, A. M., Goates, C. D., and Hunsaker, D. F., "Evaluation of the MachLine Subsonic-Supersonic Panel Code Against Experimental Results." SciTech Forum, AIAA, National Harbor, MD, 2023 (under review).
 
 While not a good introduction, the following sources were relied upon heavily during the development of MachLine and may prove useful to future developers:
 
