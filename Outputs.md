@@ -9,5 +9,5 @@ To solve the Dirichlet formulations, MachLine places a number of control points 
 ## Wake Results
 For lifting flows, MachLine will generate a wake mesh emanating from sharp trailing edges. This mesh is separate from the body mesh and so is exported separately. MachLine will export the shape of the wake and the doublet strength on the wake. Due to the nature of the wake, only one wake is ever generated, regardless of mesh mirroring and flow symmetry.
 
-## Slice Results
-To view off-body results, the user has the option to have MachLine generate a set of points on a given slice on which the velocity potentials (freestream, total, source-induced, doublet-induced, induced) are calculated. The user selects which plane the slice should be parallel to, the offset in this parallel direction, and the limits in other directions. The user can also select how many points to distribute in each direction. The slice data will be written out to a csv file and may then be rendered using data analysis software.
+## Off-Body Results
+To view off-body results, the user has the option to have MachLine calculate the velocity potentials (freestream, total, source-induced, doublet-induced, induced) at an arbitrary number of points. These points are supplied to MachLine via a csv file. The data at these points will be written out to a csv file and may then be rendered using data analysis software.
