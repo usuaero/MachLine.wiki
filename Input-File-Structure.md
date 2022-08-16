@@ -222,7 +222,11 @@ The output section tells MachLine where to store the solver results. It is struc
         "wake_file" : <PATH TO FILE>,
         "control_point_file" : <PATH TO FILE>,
         "mirrored_control_point_file" : <PATH TO FILE>,
-        "report_file" : <PATH TO FILE>
+        "report_file" : <PATH TO FILE>,
+        "offbody_points" : {
+            "points_file" : <PATH TO FILE>,
+            "output_file" : <PATH TO FILE>
+        }
     }
 }
 ```
@@ -238,6 +242,9 @@ The available options for these parameters are as follows:
 | control_point_file | string | no | arbitrary | none | File location where the control point results should be stored. If not given, control point results will not be stored. |
 | mirrored_control_point_file | string | no | arbitrary | none | File location where the mirrored control point results should be stored. If not given, mirrored control point results will not be stored. |
 | report_file | string | no | arbitrary | none | File location where a report on the output of the solver will be stored. If not given, a report will not be generated. **Must have the .json extension.** |
+| offbody_points | | no | | | |
+| points_file | string | no | arbitrary | none | File location containing a list of points at which MachLine is to calculate velocity potentials. Must be formatted as comma-separated values. Each line is one point (i.e. ```X,Y,Z```). MachLine assumes this file has a one-line header. |
+| output_file | string | no | arbitrary | none | File location to write velocity potentials to. These will be calculated at the points specified in ```points_file```. |
 
 All these should be paths to the desired file relative to the current working directory, not the location of the MachLine executable.
 
