@@ -51,18 +51,7 @@ example_input.json
 ```
 
 ## Input Specification
-As shown above, MachLine input files have five main parts: flow, geometry, solver, post-processing and output. We will describe each of these and the options available in turn. **Each of these sections must be listed in the input file and in the order given here.** That is, *at a minimum*, the input file must contain
-
-```json
-{
-    "flow": {},
-    "geometry": {},
-    "solver": {},
-    "post_processing" : {},
-    "output": {}
-}
-```
-Failure to include each of these sections will result in errors.
+As shown above, MachLine input files have five main parts: flow, geometry, solver, post-processing and output. We will describe each of these and the options available in turn.
 
 For nested settings (such as ```"wake_model"``` under ```"geometry"```), if a parent is not specified, then all its children will adopt the default values. All settings which have no default must be specified.
 
