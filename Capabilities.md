@@ -10,4 +10,5 @@ Here is a list of the capabilities currently implemented in MachLine:
 | Pressure Calculation | Incompressible, Isentropic, Second-Order, Slender-Body, Linear |
 | Subsonic Pressure Corrections | Prandtl-Glauert, Karman-Tsien, Laitone |
 | Wake Generation | Automatic straight wakes; automatic wake-shedding edge determination (limited) |
-| Linear System Solver | LU Decomposition, Block-Jacobi, Block-Successive-Overrelaxation, Purcell's Method |
+| Linear System Solver | GMRES, LU Decomposition, Block-Jacobi, Block-Successive-Overrelaxation, Purcell's Method |
+| Off-Body Data | Potentials at user-supplied points |
