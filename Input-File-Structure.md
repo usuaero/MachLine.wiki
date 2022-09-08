@@ -159,14 +159,14 @@ The available options for these parameters are as follows:
 | Key | Value Type | Required? | Allowable Values | Default Value | Description |
 | --- | ---------- | --------- | ---------------- | ------------- | ----------- |
 | formulation | string | no | morino, source-free | morino | Specifies the formulation which is to be used for enforcing boundary conditions. You can learn more about these formulations [here](Modeling#Formulations). |
-| control_point_offset | float | no | positive | 1e-5 | Distance at which control points are to be offset from the body surface. The direction of offset is dependent upon the formulation. As such, this value should always be positive. |
+| control_point_offset | float | no | positive | 1e-6 | Distance at which control points are to be offset from the body surface. The direction of offset is dependent upon the formulation. As such, this value should always be positive. |
 | run_checks | logical | no | true, false | false | Specifies whether certain checks as to the solvability of the specified problem are to be made. Useful when debugging. |
-| matrix_solver | string | no | LU, BJAC, BSOR, PURC | LU | Specifies which matrix solver is to be used for solving the linear system of equations. You can learn more about these matrix solvers [here](Modeling#Matrix_Solvers). |
+| matrix_solver | string | no | GMRES, QRUP, LU, BJAC, BSOR, PURC | GMRES | Specifies which matrix solver is to be used for solving the linear system of equations. You can learn more about these matrix solvers [here](Modeling#Matrix_Solvers). |
 | relaxation | float | no | 0.0 < relaxation < 2.0 | 0.5 | Relaxation factor used in the iterative matrix solvers. |
 | tolerance | float | no | arbitrary | 1e-10 | Norm of the residual at which the iterative matrix solvers will terminate. |
 | block_size | integer | no | arbitrary | 100 | Block size for performing block iterative matrix solvers. |
 | max_iterations | integer | no | arbitrary | 1000 | Maximum number of iterations for the iterative matrix solvers. |
-| precondition | string | no | NONE, DIAG | NONE | Specifies the preconditioning method to use on the linear system. DIAG will precondition the system with the diagonal elements of A. |
+| precondition | string | no | NONE, DIAG | DIAG | Specifies the preconditioning method to use on the linear system. DIAG will precondition the system with the diagonal elements of A. |
 | write_A_and_b | logical | no | true, false | false | If set to true, MachLine will write out the linear system to the files "A_mat.txt" and "b_vec.txt". Useful when debugging. |
 
 
