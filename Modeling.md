@@ -24,12 +24,14 @@ With the source-free formulation, the inner total potential is chosen to be zero
 Application of the Morino or source-free formulation results in the formation of a linear system of equations, the solution of which entirely specifies the flow about the configuration. This linear system may be solved using a variety of matrix solvers. Those implemented in MachLine are described here. Broadly, we may subdivide them into direct and iterative solvers.
 
 ### Direct Solvers
-MachLine has two direct solvers built in: LU decomposition ("LU" in the input) and Purcell's method ("PURC" in the input). Both use partial pivoting for numerical stability. Direct solvers provide an "exact" solution to the linear system of equations. However, they do so at the expense of computation time. Both LU decomposition and Purcell's method have O(N^3) complexity, making them particularly time-consuming for meshes with large numbers of panels.
+MachLine has three direct solvers built in: QR upper-pentagonal solver ("QRUP" in the input), LU decomposition ("LU" in the input), and Purcell's method ("PURC" in the input). Both LU decomposition and Purcell's method use partial pivoting for numerical stability. Direct solvers provide an "exact" solution to the linear system of equations. However, they do so at the expense of computation time. Both LU decomposition and Purcell's method have O(N^3) complexity, making them particularly time-consuming for meshes with large numbers of panels.
+
+Alternatively, the QR upper-pentagonal solver uses Givens rotations to quickly solve the upper-pentagonal system which appears in supersonic flow. While having somewhat less numerical stability than other solvers, it is often the fastest solver for supersonic cases. It's computational complexity approaches O(N^2), depending on the configuration and the freestream Mach number.
 
 ### Iterative Solvers
-MachLine has two iterative solvers built in: block-Jacobi ("BJAC" in the input) and block-symmetric-successive-overrelaxation ("BSOR" in the input). These are standard block-iterative methods which provide an approximate solution to the linear system of equations. However, for large systems of equations, they are much faster than direct methods.
+MachLine has three iterative solvers built in: block-Jacobi ("BJAC" in the input), block-symmetric-successive-overrelaxation ("BSOR" in the input), and the generalized minimum residual (GMRES) method ("GMRES" in the input). The first two are standard block-iterative methods which provide an approximate solution to the linear system of equations.
 
-In testing MachLine, we have found that these iterative solvers perform well for nonlifting flows (i.e. no wake). However, for flows where wakes are present, they fail to converge to an acceptable level of error. As such, we recommend caution when using these iterative methods.
+The GMRES algorithm is a popular Krylov-subspace method which may be used to solve general matrix systems. It is extremely fast and provides good numerical stability. This is the default solver in MachLine.
 
 ## Pressure Rules
 MachLine is capable of calculating surface pressures using various formulas. This is because of the many different ways in which Bernoulli's equation may be written and approximated. The available rules are as follow:
