@@ -85,10 +85,7 @@ The geometry section tells MachLine where the mesh is stored and how it should b
     "geometry": {
         "file": <PATH TO MESH FILE>,
         "mirror_about" : <MIRROR PLANE>,
-        "singularity_order" : {
-            "doublet" : <ORDER>,
-            "source" : <ORDER>
-        },
+        "singularity_order" : <"lower" OR "higher">,
         "wake_model": {
             "wake_present" : <TRUE OR FALSE>,
             "append_wake" : <TRUE OR FALSE>,
@@ -109,9 +106,7 @@ The available options for each of these parameters are as follows:
 | --- | ---------- | --------- | ---------------- | ------------- | ----------- |
 | file | string | yes | arbitrary | N/A | Path to the mesh file (relative to the current working directory, not the location of the MachLine executable). The allowable mesh file types are described in [Meshes](Meshes). |
 | mirror_about | string | no | xy, xz, yz | | Allows the geometry to be mirrored about one of the cardinal coordinate planes within MachLine so that the user only has to input half of the mesh. This also leads to computational savings in some cases. |
-| singularity_order | | no | | | |
-| doublet | integer | no | 1 | 1 | Order of the polynomial distribution of doublet strength across each panel. |
-| source | integer | no | 0 | 0 | Order of the polynomial distribution of source strength across each panel. |
+| singularity_order | string | no | lower, higher | lower | Specifies whether constant-source-linear-doublet panels (lower) or linear-source-quadratic-doublet panels (higher) are used. The lower order approach is highly recommended. The higher-order approach is experimental and does not give good results for many configurations. |
 | wake_model | | no | | | |
 | wake_present | logical | no | true, false | true | Whether a wake should be assumed present. May be set to false for known nonlifting flows. However, it is typically best to leave this set to true. This should be left as true for supersonic flows where the wake does not influence the solution, as it will ensure that the doublet strength is discontinuous at edges where the wake is shed. |
 | append_wake | logical | no | true, false | value of wake_present | Whether or not a wake should be explicitly added to the mesh. For supersonic flows where it is known the wake will not influence the solution, this may be set to false. In all other cases or if in doubt, it is best to let this be the default. Note, this may not be set to true if wake_present is set to false. |
@@ -137,7 +132,9 @@ The solver section specifies how MachLine is to solve for the source and doublet
         "block_size" : <BLOCK SIZE>,
         "max_iterations" : <MAXIMUM SOLVER ITERATIONS>,
         "preconditioner" : <PRECONDITIONING METHOD>,
-        "write_A_and_b" : <TRUE OR FALSE>
+        "write_A_and_b" : <TRUE OR FALSE>,
+        "sort_system" : <TRUE OR FALSE>,
+        "iterative_solver_output" : <FILENAME>
     },
 ...
 }
@@ -157,6 +154,8 @@ The available options for these parameters are as follows:
 | max_iterations | integer | no | arbitrary | 1000 | Maximum number of iterations for the iterative matrix solvers. |
 | precondition | string | no | NONE, DIAG | DIAG | Specifies the preconditioning method to use on the linear system. DIAG will precondition the system with the diagonal elements of A. |
 | write_A_and_b | logical | no | true, false | false | If set to true, MachLine will write out the linear system to the files "A_mat.txt" and "b_vec.txt". Useful when debugging. |
+| sort_system | logical | no | true, false | true | Whether the linear system is to be sorted based on vertex arrangement. Improves performance of some solvers, particularly QRUP and FQRUP. |
+| iterative_solver_output | string | no | arbitrary | none | File to write the iterative solver iterations to (if applicable). Defaults to no output. |
 
 
 ## Post-Processing
@@ -210,7 +209,6 @@ The output section tells MachLine where to store the solver results. It is struc
         "mirrored_body_file" : <PATH TO FILE>,
         "wake_file" : <PATH TO FILE>,
         "control_point_file" : <PATH TO FILE>,
-        "mirrored_control_point_file" : <PATH TO FILE>,
         "report_file" : <PATH TO FILE>,
         "offbody_points" : {
             "points_file" : <PATH TO FILE>,
@@ -229,7 +227,6 @@ The available options for these parameters are as follows:
 | mirrored_body_file | string | no | arbitrary | none | File location where the mirrored surface mesh results should be stored.  If not given, mirrored surface mesh results will not be stored. |
 | wake_file | string | no | arbitrary | none | File location where the wake mesh results should be stored. If not given, wake mesh results will not be stored. |
 | control_point_file | string | no | arbitrary | none | File location where the control point results should be stored. If not given, control point results will not be stored. |
-| mirrored_control_point_file | string | no | arbitrary | none | File location where the mirrored control point results should be stored. If not given, mirrored control point results will not be stored. |
 | report_file | string | no | arbitrary | none | File location where a report on the output of the solver will be stored. If not given, a report will not be generated. **Must have the .json extension.** |
 | offbody_points | | no | | | |
 | points_file | string | no | arbitrary | none | File location containing a list of points at which MachLine is to calculate velocity potentials. Must be formatted as comma-separated values. Each line is one point (i.e. ```X,Y,Z```). MachLine assumes this file has a one-line header. |
