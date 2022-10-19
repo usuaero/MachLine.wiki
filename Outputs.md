@@ -8,10 +8,10 @@ To solve the Dirichlet formulations, MachLine places a number of control points 
 
 | BC_type | Description |
 | ------- | ----------- |
-| 1 | |
-| 2 | |
-| 3 | |
-| 4 | |
+| 1 | Zero perturbation potential. |
+| 2 | Inner potential for source-free formulation. |
+| 3 | Zero perturbation mass flux (linearized). |
+| 4 | Doublet strength matching. |
 
 
 
