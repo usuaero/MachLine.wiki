@@ -3,6 +3,8 @@ MachLine can be configured to produce several different outputs once the flow so
 ## Body Results
 MachLine will output singularity strengths, velocities, pressures, etc. on the surface of the body being analyzed. If the mesh is being mirrored and the freestream flow is not symmetric with the mesh, then the calculated results on the mirrored half of the mesh may also be exported.
 
+The reported surface velocities are always evaluated at the centroid of each panel. The surface pressures are the average across each panel.
+
 ## Control Point Results
 To solve the Dirichlet formulations, MachLine places a number of control points inside the configuration and enforces certain conditions at these control points. If specified, MachLine will output the potentials calculated at each of these control points, as well as the control point placement. This may be useful for debugging modeling issues. As with the body, if the mesh is mirrored and the freestream flow is not symmetric, then the results on the set of mirrored control points may also be exported.
 

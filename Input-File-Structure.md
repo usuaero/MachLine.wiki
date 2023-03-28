@@ -70,11 +70,11 @@ The flow section describes the freestream flow into which the mesh is inserted. 
 ```
 The available options for each of these parameters are as follows:
 
-| Key | Value Type | Required? | Allowable Values | Default Value | Description |
-| --- | ---------- | --------- | ---------------- | ------------- | ----------- |
-| freestream_velocity | list of floats | yes | arbitrary | N/A | Oncoming freestream velocity described in the mesh coordinate system. |
-| gamma | float | no | arbitrary | 1.4 | Freestream ratio of specific heats. |
-| freestream_mach_number | float | no | non-negative | 0.0 | Freestream Mach number. From this and the freestream velocity, MachLine will infer the freestream speed of sound and all other relevant flow variables. |
+| Key | Value Type | Required or Optional | Allowable Values | Default Value | Description |
+| --- | ---------- | -------------------- | ---------------- | ------------- | ----------- |
+| freestream_velocity | list of floats | required | arbitrary | N/A | Oncoming freestream velocity described in the mesh coordinate system. |
+| gamma | float | optional | arbitrary | 1.4 | Freestream ratio of specific heats. |
+| freestream_mach_number | float | optional | non-negative | 0.0 | Freestream Mach number. From this and the freestream velocity, MachLine will infer the freestream speed of sound and all other relevant flow variables. |
 
 ### Geometry
 The geometry section tells MachLine where the mesh is stored and how it should be treated. It is structured as follows:
@@ -105,21 +105,21 @@ The geometry section tells MachLine where the mesh is stored and how it should b
 ```
 The available options for each of these parameters are as follows:
 
-| Key | Value Type | Required? | Allowable Values | Default Value | Description |
-| --- | ---------- | --------- | ---------------- | ------------- | ----------- |
-| file | string | yes | arbitrary | N/A | Path to the mesh file (relative to the current working directory, not the location of the MachLine executable). The allowable mesh file types are described in [Meshes](Meshes). |
-| mirror_about | string | no | xy, xz, yz | | Allows the geometry to be mirrored about one of the cardinal coordinate planes within MachLine so that the user only has to input half of the mesh. This also leads to computational savings in some cases. |
-| singularity_order | | no | | | |
-| doublet | integer | no | 1 | 1 | Order of the polynomial distribution of doublet strength across each panel. |
-| source | integer | no | 0 | 0 | Order of the polynomial distribution of source strength across each panel. |
-| wake_model | | no | | | |
-| wake_present | logical | no | true, false | true | Whether a wake should be assumed present. May be set to false for known nonlifting flows. However, it is typically best to leave this set to true. This should be left as true for supersonic flows where the wake does not influence the solution, as it will ensure that the doublet strength is discontinuous at edges where the wake is shed. |
-| append_wake | logical | no | true, false | value of wake_present | Whether or not a wake should be explicitly added to the mesh. For supersonic flows where it is known the wake will not influence the solution, this may be set to false. In all other cases or if in doubt, it is best to let this be the default. Note, this may not be set to true if wake_present is set to false. |
-| wake_shedding_angle | float | no | 0.0-180.0 | 90.0 | Maximum allowable flow-turning angle (in degrees) between two panels. If the angle between any two panels exceeds this value, then wake panels will be shed from the common edge. |
-| trefftz_distance | float | no | non-negative | mesh-dependent | Distance from the mesh origin at which the wake terminates. In the case of supersonic flows, the default value for this parameter is the distance to the most-downstream point of the mesh. For subsonic flows, the default value is 20 times the freestream distance between the most upstream and downstream points. |
-| N_panels | integer | no | non-negative | 1 | Half the number of panels distributed streamwise from each wake-shedding edge to model the wake. This is half the number of panels in each strip of the wake because the wake mesh is structured while MachLine implements only triangular panels. |
-| reference | | no | | | |
-| area | float | no | non-negative | 1.0 | Reference area for non-dimensionalizing reported aerodynamic coefficients. |
+| Key | Value Type | Required or Optional | Allowable Values | Default Value | Description |
+| --- | ---------- | -------------------- | ---------------- | ------------- | ----------- |
+| file | string | required | arbitrary | N/A | Path to the mesh file (relative to the current working directory, not the location of the MachLine executable). The allowable mesh file types are described in [Meshes](Meshes). |
+| mirror_about | string | optional | xy, xz, yz | | Allows the geometry to be mirrored about one of the cardinal coordinate planes within MachLine so that the user only has to input half of the mesh. This also leads to computational savings in some cases. |
+| singularity_order | | optional | | | |
+| doublet | integer | optional | 1 | 1 | Order of the polynomial distribution of doublet strength across each panel. |
+| source | integer | optional | 0 | 0 | Order of the polynomial distribution of source strength across each panel. |
+| wake_model | | optional | | | |
+| wake_present | logical | optional | true, false | true | Whether a wake should be assumed present. May be set to false for known nonlifting flows. However, it is typically best to leave this set to true. This should be left as true for supersonic flows where the wake does not influence the solution, as it will ensure that the doublet strength is discontinuous at edges where the wake is shed. |
+| append_wake | logical | optional | true, false | value of wake_present | Whether or not a wake should be explicitly added to the mesh. For supersonic flows where it is known the wake will not influence the solution, this may be set to false. In all other cases or if in doubt, it is best to let this be the default. Note, this may not be set to true if wake_present is set to false. |
+| wake_shedding_angle | float | optional | 0.0-180.0 | 90.0 | Maximum allowable flow-turning angle (in degrees) between two panels. If the angle between any two panels exceeds this value, then wake panels will be shed from the common edge. |
+| trefftz_distance | float | optional | non-negative | mesh-dependent | Distance from the mesh origin at which the wake terminates. In the case of supersonic flows, the default value for this parameter is the distance to the most-downstream point of the mesh. For subsonic flows, the default value is 20 times the freestream distance between the most upstream and downstream points. |
+| N_panels | integer | optional | non-negative | 1 | Half the number of panels distributed streamwise from each wake-shedding edge to model the wake. This is half the number of panels in each strip of the wake because the wake mesh is structured while MachLine implements only triangular panels. |
+| reference | | optional | | | |
+| area | float | optional | non-negative | 1.0 | Reference area for non-dimensionalizing reported aerodynamic coefficients. |
 
 ## Solver
 The solver section specifies how MachLine is to solve for the source and doublet strengths which unqiuely specify the flow field. It is structured as follows:
@@ -145,18 +145,18 @@ The solver section specifies how MachLine is to solve for the source and doublet
 
 The available options for these parameters are as follows:
 
-| Key | Value Type | Required? | Allowable Values | Default Value | Description |
-| --- | ---------- | --------- | ---------------- | ------------- | ----------- |
-| formulation | string | no | morino, source-free | morino | Specifies the formulation which is to be used for enforcing boundary conditions. You can learn more about these formulations [here](Modeling#Formulations). |
-| control_point_offset | float | no | positive | 1e-6 | Distance at which control points are to be offset from the body surface. The direction of offset is dependent upon the formulation. As such, this value should always be positive. |
-| run_checks | logical | no | true, false | false | Specifies whether certain checks as to the solvability of the specified problem are to be made. Useful when debugging. |
-| matrix_solver | string | no | GMRES, QRUP, LU, BJAC, BSOR, PURC | GMRES | Specifies which matrix solver is to be used for solving the linear system of equations. You can learn more about these matrix solvers [here](Modeling#Matrix_Solvers). |
-| relaxation | float | no | 0.0 < relaxation < 2.0 | 0.5 | Relaxation factor used in the iterative matrix solvers. |
-| tolerance | float | no | arbitrary | 1e-10 | Norm of the residual at which the iterative matrix solvers will terminate. |
-| block_size | integer | no | arbitrary | 100 | Block size for performing block iterative matrix solvers. |
-| max_iterations | integer | no | arbitrary | 1000 | Maximum number of iterations for the iterative matrix solvers. |
-| precondition | string | no | NONE, DIAG | DIAG | Specifies the preconditioning method to use on the linear system. DIAG will precondition the system with the diagonal elements of A. |
-| write_A_and_b | logical | no | true, false | false | If set to true, MachLine will write out the linear system to the files "A_mat.txt" and "b_vec.txt". Useful when debugging. |
+| Key | Value Type | Required or Optional | Allowable Values | Default Value | Description |
+| --- | ---------- | -------------------- | ---------------- | ------------- | ----------- |
+| formulation | string | optional | morino, source-free | morino | Specifies the formulation which is to be used for enforcing boundary conditions. You can learn more about these formulations [here](Modeling#Formulations). |
+| control_point_offset | float | optional | positive | 1e-6 | Distance at which control points are to be offset from the body surface. The direction of offset is dependent upon the formulation. As such, this value should always be positive. |
+| run_checks | logical | optional | true, false | false | Specifies whether certain checks as to the solvability of the specified problem are to be made. Useful when debugging. |
+| matrix_solver | string | optional | GMRES, QRUP, LU, BJAC, BSOR, PURC | GMRES | Specifies which matrix solver is to be used for solving the linear system of equations. You can learn more about these matrix solvers [here](Modeling#Matrix_Solvers). |
+| relaxation | float | optional | 0.0 < relaxation < 2.0 | 0.5 | Relaxation factor used in the iterative matrix solvers. |
+| tolerance | float | optional | arbitrary | 1e-10 | Norm of the residual at which the iterative matrix solvers will terminate. |
+| block_size | integer | optional | arbitrary | 100 | Block size for performing block iterative matrix solvers. |
+| max_iterations | integer | optional | arbitrary | 1000 | Maximum number of iterations for the iterative matrix solvers. |
+| precondition | string | optional | NONE, DIAG | DIAG | Specifies the preconditioning method to use on the linear system. DIAG will precondition the system with the diagonal elements of A. |
+| write_A_and_b | logical | optional | true, false | false | If set to true, MachLine will write out the linear system to the files "A_mat.txt" and "b_vec.txt". Useful when debugging. |
 
 
 ## Post-Processing
@@ -183,20 +183,20 @@ This is where pressure calculations are specified. It is structured as follows:
 }
 ```
 
-| Key | Value Type | Required? | Allowable Values | Default Value | Description |
-| --- | ---------- | --------- | ---------------- | ------------- | ----------- |
-| pressure_rules | | no | | | See [Pressure Rules](Modeling#Pressure_Rules). |
-| incompressible | logical | no | true, false | true if M=0, false otherwise | Whether the incompressible pressure rule is to be used for surface pressure calculations. |
-| isentropic | logical | no | true, false | true if M>0, false otherwise | Whether the isentropic pressure rule is to be used for surface pressure calculations. |
-| second-order | logical | no | true, false | false | Whether the second-order pressure rule is to be used for surface pressure calculations. |
-| slender-body | logical | no | true, false | false | Whether the slender-body pressure rule is to be used for surface pressure calculations. |
-| linear | logical | no | true, false | false | Whether the linear pressure rule is to be used for surface pressure calculations. |
-| subsonic_pressure_corrections | | no | | | |
-| correction_mach_number | float | no | >=0.0 | 0.0 | Freestream Mach number used to correct incompressible pressure coefficients for compressibility. |
-| prandtl-glauert | logical | no | true, false | false | Whether to use the Prandtl-Glauert rule to correct pressure coefficients for compressibility. |
-| karman-tsien | logical | no | true, false | false | Whether to use the Karman-Tsien rule to correct pressure coefficients for compressibility. |
-| laitone | logical | no | true, false | false | Whether to use the Laitone rule to correct pressure coefficients for compressibility. |
-| pressure_for_forces | string | no | incompressible, isentropic, slender-body, second-order, linear, prandtl-glauert, karman-tsien, laitone | Varies | Specifies which pressure is to be used for total force integration. The default is the highest-order pressure rule which has been specified for the given freestream condition. See [Pressure Rules](Modeling#Pressure_Rules). |
+| Key | Value Type | Required or Optional | Allowable Values | Default Value | Description |
+| --- | ---------- | -------------------- | ---------------- | ------------- | ----------- |
+| pressure_rules | | optional | | | See [Pressure Rules](Modeling#Pressure_Rules). |
+| incompressible | logical | optional | true, false | true if M=0, false otherwise | Whether the incompressible pressure rule is to be used for surface pressure calculations. |
+| isentropic | logical | optional | true, false | true if M>0, false otherwise | Whether the isentropic pressure rule is to be used for surface pressure calculations. |
+| second-order | logical | optional | true, false | false | Whether the second-order pressure rule is to be used for surface pressure calculations. |
+| slender-body | logical | optional | true, false | false | Whether the slender-body pressure rule is to be used for surface pressure calculations. |
+| linear | logical | optional | true, false | false | Whether the linear pressure rule is to be used for surface pressure calculations. |
+| subsonic_pressure_corrections | | optional | | | |
+| correction_mach_number | float | optional | >=0.0 | 0.0 | Freestream Mach number used to correct incompressible pressure coefficients for compressibility. |
+| prandtl-glauert | logical | optional | true, false | false | Whether to use the Prandtl-Glauert rule to correct pressure coefficients for compressibility. |
+| karman-tsien | logical | optional | true, false | false | Whether to use the Karman-Tsien rule to correct pressure coefficients for compressibility. |
+| laitone | logical | optional | true, false | false | Whether to use the Laitone rule to correct pressure coefficients for compressibility. |
+| pressure_for_forces | string | optional | incompressible, isentropic, slender-body, second-order, linear, prandtl-glauert, karman-tsien, laitone | Varies | Specifies which pressure is to be used for total force integration. The default is the highest-order pressure rule which has been specified for the given freestream condition. See [Pressure Rules](Modeling#Pressure_Rules). |
 
 ## Output
 The output section tells MachLine where to store the solver results. It is structured as follows:
@@ -222,18 +222,18 @@ The output section tells MachLine where to store the solver results. It is struc
 
 The available options for these parameters are as follows:
 
-| Key | Value Type | Required? | Allowable Values | Default Value | Description |
-| --- | ---------- | --------- | ---------------- | ------------- | ----------- |
-| verbose | logical | no | true, false | false | Whether solver messages should be written to the terminal during execution. |
-| body_file | string | no | arbitrary | none | File location where the surface mesh results should be stored. If not given, surface mesh results will not be stored. |
-| mirrored_body_file | string | no | arbitrary | none | File location where the mirrored surface mesh results should be stored.  If not given, mirrored surface mesh results will not be stored. |
-| wake_file | string | no | arbitrary | none | File location where the wake mesh results should be stored. If not given, wake mesh results will not be stored. |
-| control_point_file | string | no | arbitrary | none | File location where the control point results should be stored. If not given, control point results will not be stored. |
-| mirrored_control_point_file | string | no | arbitrary | none | File location where the mirrored control point results should be stored. If not given, mirrored control point results will not be stored. |
-| report_file | string | no | arbitrary | none | File location where a report on the output of the solver will be stored. If not given, a report will not be generated. **Must have the .json extension.** |
-| offbody_points | | no | | | |
-| points_file | string | no | arbitrary | none | File location containing a list of points at which MachLine is to calculate velocity potentials. Must be formatted as comma-separated values. Each line is one point (i.e. ```X,Y,Z```). MachLine assumes this file has a one-line header. |
-| output_file | string | no | arbitrary | none | File location to write velocity potentials to. These will be calculated at the points specified in ```points_file```. |
+| Key | Value Type | Required or Optional | Allowable Values | Default Value | Description |
+| --- | ---------- | -------------------- | ---------------- | ------------- | ----------- |
+| verbose | logical | optional | true, false | false | Whether solver messages should be written to the terminal during execution. |
+| body_file | string | optional | arbitrary | none | File location where the surface mesh results should be stored. If not given, surface mesh results will not be stored. |
+| mirrored_body_file | string | optional | arbitrary | none | File location where the mirrored surface mesh results should be stored.  If not given, mirrored surface mesh results will not be stored. |
+| wake_file | string | optional | arbitrary | none | File location where the wake mesh results should be stored. If not given, wake mesh results will not be stored. |
+| control_point_file | string | optional | arbitrary | none | File location where the control point results should be stored. If not given, control point results will not be stored. |
+| mirrored_control_point_file | string | optional | arbitrary | none | File location where the mirrored control point results should be stored. If not given, mirrored control point results will not be stored. |
+| report_file | string | optional | arbitrary | none | File location where a report on the output of the solver will be stored. If not given, a report will not be generated. **Must have the .json extension.** |
+| offbody_points | | optional | | | |
+| points_file | string | optional | arbitrary | none | File location containing a list of points at which MachLine is to calculate velocity potentials. Must be formatted as comma-separated values. Each line is one point (i.e. ```X,Y,Z```). MachLine assumes this file has a one-line header. |
+| output_file | string | optional | arbitrary | none | File location to write velocity potentials to. These will be calculated at the points specified in ```points_file```. |
 
 All these should be paths to the desired file relative to the current working directory, not the location of the MachLine executable.
 
