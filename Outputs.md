@@ -6,7 +6,17 @@ MachLine will output singularity strengths, velocities, pressures, etc. on the s
 The reported surface velocities are always evaluated at the centroid of each panel. The surface pressures are the average across each panel.
 
 ## Control Point Results
-To solve the Dirichlet formulations, MachLine places a number of control points inside the configuration and enforces certain conditions at these control points. If specified, MachLine will output the potentials calculated at each of these control points, as well as the control point placement. This may be useful for debugging modeling issues. As with the body, if the mesh is mirrored and the freestream flow is not symmetric, then the results on the set of mirrored control points may also be exported.
+To solve the Dirichlet formulations, MachLine places a number of control points inside the configuration and enforces certain conditions at these control points. If specified, MachLine will output the type of condition enforced at each control point and the residual in the linear system at that control point. The conditions which may be enforced at the control points are:
+
+| BC_type | Description |
+| ------- | ----------- |
+| 1 | Zero perturbation potential. |
+| 2 | Inner potential for source-free formulation. |
+| 3 | Zero perturbation mass flux (linearized). |
+| 4 | Doublet strength matching. |
+
+
+
 
 ## Wake Results
 For lifting flows, MachLine will generate a wake mesh emanating from sharp trailing edges. This mesh is separate from the body mesh and so is exported separately. MachLine will export the shape of the wake and the doublet strength on the wake. Due to the nature of the wake, only one wake is ever generated, regardless of mesh mirroring and flow symmetry.

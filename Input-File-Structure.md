@@ -85,10 +85,7 @@ The geometry section tells MachLine where the mesh is stored and how it should b
     "geometry": {
         "file": <PATH TO MESH FILE>,
         "mirror_about" : <MIRROR PLANE>,
-        "singularity_order" : {
-            "doublet" : <ORDER>,
-            "source" : <ORDER>
-        },
+        "singularity_order" : <"lower" OR "higher">,
         "wake_model": {
             "wake_present" : <TRUE OR FALSE>,
             "append_wake" : <TRUE OR FALSE>,
@@ -137,7 +134,9 @@ The solver section specifies how MachLine is to solve for the source and doublet
         "block_size" : <BLOCK SIZE>,
         "max_iterations" : <MAXIMUM SOLVER ITERATIONS>,
         "preconditioner" : <PRECONDITIONING METHOD>,
-        "write_A_and_b" : <TRUE OR FALSE>
+        "write_A_and_b" : <TRUE OR FALSE>,
+        "sort_system" : <TRUE OR FALSE>,
+        "iterative_solver_output" : <FILENAME>
     },
 ...
 }
@@ -210,7 +209,6 @@ The output section tells MachLine where to store the solver results. It is struc
         "mirrored_body_file" : <PATH TO FILE>,
         "wake_file" : <PATH TO FILE>,
         "control_point_file" : <PATH TO FILE>,
-        "mirrored_control_point_file" : <PATH TO FILE>,
         "report_file" : <PATH TO FILE>,
         "offbody_points" : {
             "points_file" : <PATH TO FILE>,

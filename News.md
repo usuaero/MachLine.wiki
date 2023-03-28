@@ -1,0 +1,2 @@
+## Oct 19, 2022: Version 2.3 Released!
+Version 2.3 includes significant improvements to wake modeling, especially for complex configurations. Wake shedding at flat-capped wingtips is now reliable. Version 2.3 also includes some algorithmic improvements which pave the way for added more features later (like superinclined panels, arbitrary boundary conditions, and relaxed wakes). Check it out!
