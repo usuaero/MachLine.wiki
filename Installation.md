@@ -21,6 +21,6 @@ MachLine has not yet been tested on Mac systems. Please try it out and let us kn
 For unit tests, we use pytest. Information on installing Python and the pytest module may be found [here](https://docs.pytest.org/en/6.2.x/). Once pytest is installed, unit tests are run from the main MachLine directory simply by executing
 
 ```
-py.test
+py.test test/
 ```
 on Linux. The command is somewhat different on other operating systems. Please read the pytest documentation for more information.
