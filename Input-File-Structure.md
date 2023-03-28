@@ -72,7 +72,7 @@ The available options for each of these parameters are as follows:
 
 | Key | Value Type | Required or Optional | Allowable Values | Default Value | Description |
 | --- | ---------- | -------------------- | ---------------- | ------------- | ----------- |
-| freestream_velocity | list of floats | required | arbitrary | N/A | Oncoming freestream velocity described in the mesh coordinate system. |
+| freestream_velocity | list of floats | required | arbitrary | N/A | Oncoming freestream velocity expressed in the mesh (global) coordinate system. |
 | gamma | float | optional | arbitrary | 1.4 | Freestream ratio of specific heats. |
 | freestream_mach_number | float | optional | non-negative | 0.0 | Freestream Mach number. From this and the freestream velocity, MachLine will infer the freestream speed of sound and all other relevant flow variables. |
 
