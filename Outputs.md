@@ -23,3 +23,13 @@ For lifting flows, MachLine will generate a wake mesh emanating from sharp trail
 
 ## Off-Body Results
 To view off-body results, the user has the option to have MachLine calculate the velocity potentials (freestream, total, source-induced, doublet-induced, induced) at an arbitrary number of points. These points are supplied to MachLine via a csv file. The data at these points will be written out to a csv file and may then be rendered using data analysis software.
+
+## Report File
+The solver status codes are as follow:
+
+| Code | Meaning |
+| ---- | ------- |
+| 0    | Run was successful. |
+| 1    | An invalid value was detected in either the A matrix of b vector after assembling the linear system of equations. |
+| 2    | Either a control point was uninfluenced or a panel exerted no influence. |
+| 4    | The linear system solver failed.|
