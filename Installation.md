@@ -1,5 +1,6 @@
 # Prerequisites
 * A Fortran compiler. We have developed MachLine using [gfortran](https://gcc.gnu.org/fortran/) on Linux. No other compilers have been tested.
+* OpenMP (usually comes with gfortran) and make.
 * We recommend ParaView for data visualization. It can be downloaded [here](https://www.paraview.org).
 
 # Installation
