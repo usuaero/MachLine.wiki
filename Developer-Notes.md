@@ -45,3 +45,8 @@ On each of the following pages, we've tried to make notes about each of the modu
 
 ## Unit Testing
 MachLine utilizes unit tests for ensuring proper function of the code upon new installation. These tests are also implemented for regression testing. For notes on the unit tests, see [Unit Tests](Unit-Tests).
+
+## Features on ```test``` Branch to be Added to Docs on Merge
+the ```test``` branch is where all new features should be added, but the documentation reflects the ```main``` branch. Here is where we keep track of features added in test that will need to be added to the wiki as soon as ```test``` is merged into ```main```.
+
+* Control point offset types
