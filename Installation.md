@@ -25,3 +25,14 @@ For unit tests, we use pytest. Information on installing Python and the pytest m
 py.test test/
 ```
 on Linux. The command is somewhat different on other operating systems. Please read the pytest documentation for more information.
+
+# Make Options
+The Makefile has several compilation options:
+
+| Option |   |
+| ------ | - |
+| ```default``` | Standard parallel compilation. |
+| ```debug``` | Parallel compilation with some helpful flags added for debugging. Should be used by developers. |
+| ```wall``` | ```debug``` on steroids. Makes the compiler tell you everything you everything you've even thought about doing wrong. Very helpful for cleaning up unused variables. Not recommended for everyday developing. |
+| ```serial``` | Standard compilation in serial (i.e. doesn't include the OpenMP flag. |
+| ```clean``` | Removes all compiled files. |
