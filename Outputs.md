@@ -32,4 +32,4 @@ The solver status codes are as follow:
 | 0    | Run was successful. |
 | 1    | An invalid value was detected in either the A matrix of b vector after assembling the linear system of equations. |
 | 2    | Either a control point was uninfluenced or a panel exerted no influence. |
-| 4    | The linear system solver failed.|
+| 4    | The linear system solver failed (non-convergence, singular matrix, etc.).|
