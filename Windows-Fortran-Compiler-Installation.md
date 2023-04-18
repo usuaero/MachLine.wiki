@@ -25,5 +25,10 @@ Download the MinGW installer found [here](https://sourceforge.net/projects/mingw
 * Close the installer.
 
 ##  Step 3: Setup Environment Variables
-Setup the necessary Paths to allow fortran to be compiled from any 
-* 
+Setup the necessary paths to allow fortran to be compiled from any terminal
+
+* In the Windows search bar type **env** and select **Edit the System Environment Variables**.
+* In the new window select **Environment Variables...**.
+* In **System Variables** select **Path** and click **Edit...**.
+* Select **New** and type ```C:\MinGW\msys\1.0\bin```.
+* Click **Ok** to close all associated windows.
