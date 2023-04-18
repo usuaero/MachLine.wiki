@@ -9,6 +9,7 @@ Download the TDM-GCC installer for 32 and 64 bit systems found [here](https://jm
 * Specify the installation directory (The default works great for most installations). Click **Next**.
 * On the **Choose Components** page, change the install type to **TDM-GCC Recommended, All Packages**. Click **Install**.
 * Once the installation has finished, close the installer.
+* Ensure that the installation worked by typing ```gfortran --version``` into the command prompt.
 
 
 ## Step 2: MinGW Installation
@@ -22,3 +23,7 @@ Download the MinGW installer found [here](https://sourceforge.net/projects/mingw
 * In the **Installation** header, select **Apply Changes**. In the new window click **Apply**.
 * Once the download and installation has finished, ensure that there were now errors in the installation and click **Close**.
 * Close the installer.
+
+##  Step 3: Setup Environment Variables
+Setup the necessary Paths to allow fortran to be compiled from any 
+* 
