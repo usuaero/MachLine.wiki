@@ -9,7 +9,7 @@ Download the TDM-GCC installer for 32 and 64 bit systems found [here](https://jm
 * Specify the installation directory (The default works great for most installations). Click **Next**.
 * On the **Choose Components** page, change the install type to **TDM-GCC Recommended, All Packages**. Click **Install**.
 * Once the installation has finished, close the installer.
-* Ensure that the installation worked by typing ```gfortran --version``` into the command prompt.
+* Ensure that the installation was successful by typing ```gfortran --version``` into the command prompt.
 
 
 ## Step 2: MinGW Installation
