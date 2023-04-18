@@ -31,5 +31,7 @@ Setup the necessary paths to allow fortran to be compiled from any terminal
 * In the new window select **Environment Variables...**.
 * In **System Variables** select **Path** and click **Edit...**.
 * Select **New** and type 
-```C:\MinGW\msys\1.0\bin```
+```
+C:\MinGW\msys\1.0\bin
+```
 * Click **OK** to close all associated windows.
