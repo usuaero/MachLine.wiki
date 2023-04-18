@@ -2,7 +2,7 @@ There are multiple fortran compiler suites available for Windows that when insta
 
 **BOTH INSTALLATIONS ARE NECESSARY FOR MACHLINE TO RUN ON WINDOWS**
 
-# 1. TDM-GCC Installation
+# Step 1. TDM-GCC Installation
 Download the TDM-GCC installer for 32 and 64 bit systems found [here](https://jmeubank.github.io/tdm-gcc/download/)
 
 * Once downloaded, run the setup file.
@@ -13,7 +13,7 @@ Download the TDM-GCC installer for 32 and 64 bit systems found [here](https://jm
 * Once the installation has finished, close the installer.
 
 
-# 2. MinGW Installation
+# Step 2. MinGW Installation
 Download the MinGW installer found [here](https://sourceforge.net/projects/mingw/)
 
 * Once downloaded, run the setup file.
