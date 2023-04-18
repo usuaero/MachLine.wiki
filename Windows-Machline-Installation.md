@@ -8,6 +8,7 @@ Download the TDM-GCC installer for 32 and 64 bit systems found [here](https://jm
 * Select **MinGW-w64/TDM64 (32-bit and 64-bit)** and click Next.
 * Specify the installation directory (The default works great for most installations). Click **Next**.
 * On the **Choose Components** page, change the install type to **TDM-GCC Recommended, All Packages**. Click **Install**.
+* Once the installation has finished, close the installer.
 
 
 # 2. MinGW Installation
@@ -18,4 +19,6 @@ Download the MinGW installer found [here](https://sourceforge.net/projects/mingw
 * Specify the installation directory (The default works great for most installations). Click **Continue**.
 * Once the download is complete click **Continue**. The **Installation Manager** will then pull up.
 * Select the **msys-base-bin** package and select **Mark for Installation**.
-* In the **Installation** header, select **Apply Changes**
+* In the **Installation** header, select **Apply Changes**. In the new window click **Apply**.
+* Once the download and installation has finished, ensure that there were now errors in the installation and click **Close**.
+* Close the installer.
