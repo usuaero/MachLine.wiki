@@ -1,6 +1,6 @@
 There are multiple fortran compiler suites available for Windows that when installed correctly can compile Machline. The following instructions are for the simplest installation that we are aware of but is not the only way to install Machline.
 
-## Step 1: TDM-GCC Installation
+## Step 1: Install TDM-GCC
 Download the TDM-GCC installer for 32 and 64 bit systems found [here](https://jmeubank.github.io/tdm-gcc/download/)
 
 * Once downloaded, run the setup file.
@@ -12,7 +12,7 @@ Download the TDM-GCC installer for 32 and 64 bit systems found [here](https://jm
 * Ensure that the installation was successful by typing ```gfortran --version``` into the command prompt.
 
 
-## Step 2: MinGW Installation
+## Step 2: Install MinGW
 Download the MinGW installer found [here](https://sourceforge.net/projects/mingw/)
 
 * Once downloaded, run the setup file.
