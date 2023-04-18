@@ -13,7 +13,7 @@ make
 ```
 
 ## Windows
-MachLine has not yet been tested on Windows systems. Please try it out and let us know what (if any) issues you have.
+On Windows systems, Machline requires the [installation of certain compiler suites](Windows Installation).
 
 ## Mac
 MachLine has not yet been tested on Mac systems. Please try it out and let us know what (if any) issues you have.
