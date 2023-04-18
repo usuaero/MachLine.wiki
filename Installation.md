@@ -13,7 +13,12 @@ make
 ```
 
 ## Windows
-On Windows systems, Machline requires the [installation of certain compiler suites](Windows-Fortran-Compiler-Installation).
+On Windows systems, Machline requires the [installation of certain compiler suites](Windows-Fortran-Compiler-Installation). Once the compiler suites are installed, open the terminal and navigate to the Machline directory. Simply execute
+
+```
+make
+```
+
 
 ## Mac
 MachLine has not yet been tested on Mac systems. Please try it out and let us know what (if any) issues you have.
