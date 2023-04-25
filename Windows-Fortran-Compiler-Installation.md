@@ -21,7 +21,7 @@ Download the MinGW installer found [here](https://sourceforge.net/projects/mingw
 * Once the download is complete click **Continue**. The **Installation Manager** will then pull up.
 * Select the **msys-base-bin** package and select **Mark for Installation**.
 * In the **Installation** header, select **Apply Changes**. In the new window click **Apply**.
-* Once the download and installation has finished, ensure that there were now errors in the installation and click **Close**.
+* Once the download and installation has finished, ensure that there were no errors in the installation and click **Close**.
 * Close the installer.
 
 ##  Step 3: Setup Environment Variables
