@@ -106,7 +106,7 @@ The available options for each of these parameters are as follows:
 | --- | ---------- | -------------------- | ---------------- | ------------- | ----------- |
 | file | string | required | arbitrary | N/A | Path to the mesh file (relative to the current working directory, not the location of the MachLine executable). The allowable mesh file types are described in [Meshes](Meshes). |
 | mirror_about | string | optional | xy, xz, yz | | Allows the geometry to be mirrored about one of the cardinal coordinate planes within MachLine so that the user only has to input half of the mesh. This also leads to computational savings in some cases. |
-| singularity_order | | optional | | | |
+| singularity_order | string | optional | lower, higher | lower | Sets the singularity distribution type for all panels. "lower" will set linear-doublet-constant-source panels. "higher" will set quadratic-doublet-linear-source panels. |
 | doublet | integer | optional | 1 | 1 | Order of the polynomial distribution of doublet strength across each panel. |
 | source | integer | optional | 0 | 0 | Order of the polynomial distribution of source strength across each panel. |
 | wake_model | | optional | | | |
@@ -127,6 +127,7 @@ The solver section specifies how MachLine is to solve for the source and doublet
     "solver": {
         "formulation" : <FORMULATION>,
         "control_point_offset" : <DISTANCE>,
+        "control_point_offset_type" : <'direct' OR 'local'>,
         "run_checks" : <TRUE OR FALSE>,
         "matrix_solver" : <SOLVER>,
         "relaxation" : <RELAXATION FACTOR>,
@@ -147,7 +148,8 @@ The available options for these parameters are as follows:
 | Key | Value Type | Required or Optional | Allowable Values | Default Value | Description |
 | --- | ---------- | -------------------- | ---------------- | ------------- | ----------- |
 | formulation | string | optional | morino, source-free | morino | Specifies the formulation which is to be used for enforcing boundary conditions. You can learn more about these formulations [here](Modeling#Formulations). |
-| control_point_offset | float | optional | positive | 1e-6 | Distance at which control points are to be offset from the body surface. The direction of offset is dependent upon the formulation. As such, this value should always be positive. |
+| control_point_offset | float | optional | positive | 1e-7 | Distance at which control points are to be offset from the body surface. The direction of offset is dependent upon the formulation. As such, this value should always be positive. |
+| control_point_offset_type | string | optional | 'direct', 'local' | 'direct' | Method for offsetting control points from the mesh surface. 'direct' specifies the length of offset directly. If 'local' is selected (not recommended), then the offset given above is the ratio of the offset distance to the average of all neighboring edge lengths. |
 | run_checks | logical | optional | true, false | false | Specifies whether certain checks as to the solvability of the specified problem are to be made. Useful when debugging. |
 | matrix_solver | string | optional | GMRES, QRUP, LU, BJAC, BSOR, PURC | GMRES | Specifies which matrix solver is to be used for solving the linear system of equations. You can learn more about these matrix solvers [here](Modeling#Matrix_Solvers). |
 | relaxation | float | optional | 0.0 < relaxation < 2.0 | 0.5 | Relaxation factor used in the iterative matrix solvers. |
