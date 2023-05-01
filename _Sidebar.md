@@ -24,4 +24,6 @@
 
 [Common Issues](Common-Issues)
 
+[Version History](Version-History)
+
 [Developer Notes](Developer-Notes)
