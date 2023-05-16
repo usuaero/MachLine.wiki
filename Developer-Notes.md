@@ -17,6 +17,8 @@ For learning OpenMP, [this YouTube playlist](https://youtube.com/playlist?list=P
 
 [Here](https://www.youtube.com/playlist?list=PLpGzjcPNyBoAxRh2ATpsV_Xr2nSc8hDqs) is the series of videos I made to introduce members of the lab to Fortran.
 
+[This webpage](https://fortranwiki.org/fortran/show/Tutorials) provides a pretty extensive list of Fortran tutorials.
+
 ## Source Code Exposition
 On each of the following pages, we've tried to make notes about each of the modules present in the MachLine source code. The source code is divided between the ```src/``` and ```common/``` directories. The idea is to keep code unique to MachLine in ```src/``` and more generally-usable code in ```common/```.
 
