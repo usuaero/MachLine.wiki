@@ -20,6 +20,8 @@
 
 [Literature](Literature)
 
+[Studies](Studies)
+
 [Support](Support)
 
 [Common Issues](Common-Issues)
