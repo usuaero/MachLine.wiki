@@ -1,0 +1,1 @@
+For the purpose of evaluating MachLine, a number of studies are included with the source code. They are contained within the ```studies/``` directory. All studies should be run from the MachLine root directory. More studies will be added as the capabilities of MachLine expand.
