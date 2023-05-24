@@ -15,7 +15,7 @@ You can read more about type-bound procedures [here](https://www.intel.com/conte
 ### Resources
 For learning OpenMP, [this YouTube playlist](https://youtube.com/playlist?list=PLLbPZJxtMs4ZHSamRRYCtvowRS0qIwC-I) is extremely helpful.
 
-[Here](https://www.youtube.com/playlist?list=PLpGzjcPNyBoAxRh2ATpsV_Xr2nSc8hDqs) is the series of videos made by Cory Goates to introduce members of the lab to Fortran.
+[Here](https://www.youtube.com/playlist?list=PLpGzjcPNyBoAxRh2ATpsV_Xr2nSc8hDqs) is the series of videos made by Cory Goates to introduce members of the AeroLab to Fortran.
 
 [This webpage](https://fortranwiki.org/fortran/show/Tutorials) provides a pretty extensive list of Fortran tutorials.
 
