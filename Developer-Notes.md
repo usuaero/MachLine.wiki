@@ -25,7 +25,7 @@ Git is an incredibly powerful tool for developing code, especially when multiple
 * The ```main``` branch is production code. Think of this as what we're putting on the shelves for customers. Any code that gets to ```main``` should be thoroughly tested, debugged, commented, and **maintainable**. Changes to ```main``` should be made relatively infrequently.
 * When changes are made to ```main```, increment the version number. This is gone in git by executing ```git tag v<VERSION number>``` and ```git push --tags```. The version number should also be incremented in the ASCII logo in ```src/main.f90```. Big changes mean an update to the first version number (i.e. ```v3.2``` going to ```v4.0```). Small changes mean an update to the second version number (i.e. ```v3.2``` going to ```v3.3```). Also make note of changes on the [Version History](Version-History) page.
 * The ```test``` branch is the staging ground for ```main```. ```test``` is where individual developers can merge and test their respective changes to the code before pushing to ```main```. However, ```test``` should not be used for active development.
-* Regression tests have been included for your benefit. Run them often using ```py.test test/```. If you have added a new feature, add a regression test. Keep the regression tests short and simple. The faster they are to run, the more likely future developers will be to run them.
+* Regression tests have been included for your benefit (see [Unit Tests](Units-Tests)). Run them often using ```py.test test/```. If you have added a new feature, add a regression test. Keep the regression tests short and simple. The faster they are to run, the more likely future developers will be to run them.
 * Sometimes you will make changes to the code that intentionally break previous regression tests. Only update old regression tests after you have thoroughly tested the new code and are confident of the new results.
 * Teams of developers should be doing their work on new branches separate from both ```test``` and ```main```. For example, those working on wake relaxation methods may create a branch called ```wake-dev``` to work on. Once they have finished their work, they can merge their branch with ```test```.
 * When merging, always merge into your branch first, and then update the other branch. For example, if I've been working on a new feature on the branch ```wake-dev``` and want to merge my new code into ```test```, I would first (while on the ```wake-dev``` branch) execute ```git merge test```. This merges ```test``` into the branch I am working on but leaves ```test``` as it was. I can then resolve any merge conflicts and test the code on my branch. Once I am confident that the merge worked and everything is running properly, then I can commit the merge, checkout ```test```, and execute ```git merge wake-dev``` to pull the changes made to ```wake-dev``` into ```test```. I will then double-check everything again before pushing to the Github repository.
@@ -64,9 +64,6 @@ On each of the following pages, we've tried to make notes about each of the modu
 [Linked List Module](linked_list)
 
 [Math Module](math)
-
-## Unit Testing
-MachLine utilizes unit tests for ensuring proper function of the code upon new installation. These tests are also implemented for regression testing. For notes on the unit tests, see [Unit Tests](Unit-Tests).
 
 ## Features on ```test``` Branch to be Added to Docs on Merge
 the ```test``` branch is where all new features should be added, but the documentation reflects the ```main``` branch. Here is where we keep track of features added in test that will need to be added to the wiki as soon as ```test``` is merged into ```main```.
