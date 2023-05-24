@@ -1,7 +1,5 @@
 [Home](Home)
 
-[News](News)
-
 [Capabilities](Capabilities)
 
 [Getting Started](Getting-Started)
