@@ -14,6 +14,7 @@ You can read more about type-bound procedures [here](https://www.intel.com/conte
 
 ### Resources
 For learning OpenMP, [this YouTube playlist](https://youtube.com/playlist?list=PLLbPZJxtMs4ZHSamRRYCtvowRS0qIwC-I) is extremely helpful.
+* You can name ```critical``` blocks. This is very useful for some cases and highly recommended.
 
 [Here](https://www.youtube.com/playlist?list=PLpGzjcPNyBoAxRh2ATpsV_Xr2nSc8hDqs) is the series of videos made by Cory Goates to introduce members of the AeroLab to Fortran.
 
