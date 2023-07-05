@@ -7,7 +7,7 @@ MachLine meshes should be watertight and represent solid bodies (no thin-wing re
 For all these mesh types, MachLine is only able to read in ASCII. Binary files are not allowed.
 
 ### VTK
-MachLine can read in a .vtk mesh file. Certain types of .vtk files define multiple points per line in the ```POINTS``` section. MachLine does not detect this, and so such mesh files are not allowed. The .vtk file should have only on point defined per line.
+MachLine can read in a .vtk mesh file. Certain types of .vtk files define multiple points per line in the ```POINTS``` section. MachLine does not detect this, and so such mesh files are not allowed. The .vtk file should have only one point defined per line.
 
 ### STL
 MachLine can read in a .stl mesh file. The .stl files are the least efficient way to read in a mesh and will run slowest of the capabilities available in MachLine.
