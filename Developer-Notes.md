@@ -76,3 +76,4 @@ The ```common/``` directory contains modules that are ignorant of the inner work
 The ```test``` branch is where all new features should be added, but the documentation reflects the ```main``` branch. Here is where we keep track of features added in test that will need to be added to the wiki as soon as ```test``` is merged into ```main```.
 
 * Control point offset types
+* Subsonic off-body velocities
