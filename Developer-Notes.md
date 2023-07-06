@@ -43,6 +43,8 @@ The ```src/``` directory contains modules specific to MachLine that are not like
 
 [Panel Solver Module](panel_solver)
 
+[Mesh Module](mesh)
+
 [Surface Mesh Module](surface_mesh)
 
 [Panel Module](panel)
@@ -54,6 +56,7 @@ The ```src/``` directory contains modules specific to MachLine that are not like
 [Flow Module](flow)
 
 [Wake Mesh Module](wake_mesh)
+
 [Wake Strip Module](wake_strip)
 
 [VTK Module](vtk)
