@@ -54,8 +54,13 @@ The ```src/``` directory contains modules specific to MachLine that are not like
 [Flow Module](flow)
 
 [Wake Mesh Module](wake_mesh)
+[Wake Strip Module](wake_strip)
 
 [VTK Module](vtk)
+
+[STL Module](stl)
+
+[TRI Module](tri)
 
 ### ```common/```
 The ```common/``` directory contains modules that are ignorant of the inner workings of MachLine. That is, they can be easily used in other projects.
