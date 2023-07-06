@@ -37,6 +37,8 @@ Git is an incredibly powerful tool for developing code, especially when multiple
 On each of the following pages, we've tried to make notes about each of the modules present in the MachLine source code. The source code is divided between the ```src/``` and ```common/``` directories. The idea is to keep code unique to MachLine in ```src/``` and more generally-usable code in ```common/```.
 
 ### ```src/```
+The ```src/``` directory contains modules specific to MachLine that are not likely to find application elsewhere.
+
 [Main Program](main)
 
 [Panel Solver Module](panel_solver)
@@ -56,6 +58,8 @@ On each of the following pages, we've tried to make notes about each of the modu
 [VTK Module](vtk)
 
 ### ```common/```
+The ```common/``` directory contains modules that are ignorant of the inner workings of MachLine. That is, they can be easily used in other projects.
+
 [Helper Module](helpers)
 
 [JSON Module](json)
@@ -65,6 +69,8 @@ On each of the following pages, we've tried to make notes about each of the modu
 [Linked List Module](linked_list)
 
 [Math Module](math)
+
+[Linear Algebra Module](linalg)
 
 ## Features on ```test``` Branch to be Added to Docs on Merge
 The ```test``` branch is where all new features should be added, but the documentation reflects the ```main``` branch. Here is where we keep track of features added in test that will need to be added to the wiki as soon as ```test``` is merged into ```main```.
