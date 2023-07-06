@@ -67,6 +67,6 @@ On each of the following pages, we've tried to make notes about each of the modu
 [Math Module](math)
 
 ## Features on ```test``` Branch to be Added to Docs on Merge
-the ```test``` branch is where all new features should be added, but the documentation reflects the ```main``` branch. Here is where we keep track of features added in test that will need to be added to the wiki as soon as ```test``` is merged into ```main```.
+The ```test``` branch is where all new features should be added, but the documentation reflects the ```main``` branch. Here is where we keep track of features added in test that will need to be added to the wiki as soon as ```test``` is merged into ```main```.
 
 * Control point offset types
