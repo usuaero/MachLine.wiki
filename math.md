@@ -1,0 +1,1 @@
+The ```math``` module contains some helpful and basic math functions not native to Fortran. If you need a simple math function, check to see if it's already in ```math```. If not, implement it there.
