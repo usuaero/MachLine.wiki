@@ -4,6 +4,7 @@ Most of the subroutines in this module deal with writing to a VTK. There are sub
 
 1. Points/vertices
 2. Panels
+2.2. panels
 3. Cell data (one piece of information for each panel)
 4. Point data (one piece of information for each vertex)
 
