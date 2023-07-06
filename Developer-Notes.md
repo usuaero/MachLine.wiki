@@ -49,7 +49,7 @@ The ```src/``` directory contains modules specific to MachLine that are not like
 
 [Edge Module](edge)
 
-[Vertex Module](vertex)
+[Base Geometry Module](base_geom)
 
 [Flow Module](flow)
 
