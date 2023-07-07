@@ -48,8 +48,19 @@ The conditions which may be enforced at the control points are:
 ## Wake Results
 For lifting flows, MachLine will generate a wake mesh emanating from sharp trailing edges. This mesh is separate from the body mesh and so is exported separately. MachLine will export the shape of the wake and the doublet strength on the wake. Due to the nature of the wake, only one wake is ever generated, regardless of mesh mirroring and flow symmetry.
 
+All data output in the wake vtk file are the same as explained above for the body, except that the wake has fewer relevant data.
+
 ## Off-Body Results
-To view off-body results, the user has the option to have MachLine calculate the velocity potentials (freestream, total, source-induced, doublet-induced, induced) at an arbitrary number of points. These points are supplied to MachLine via a csv file. The data at these points will be written out to a csv file and may then be rendered using data analysis software.
+To view off-body results, the user has the option to have MachLine calculate the velocity potentials at an arbitrary number of points. These points are supplied to MachLine via a csv file. The data at these points will be written out to a csv file and may then be rendered using data analysis software. The data available in the off-body output file are:
+
+| Label | Explanation |
+| ----- | ----------- |
+| x, y, z | Point location, same as input. |
+| phi_inf | Freestream velocity potential. |
+| phi_d | Doublet-induced perturbation potential. |
+| phi_s | Source-induced perturbation potential. |
+| phi | Perturbation potential. |
+| Phi | Total potential. |
 
 ## Report File
 The solver status codes are as follow:
