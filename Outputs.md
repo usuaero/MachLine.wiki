@@ -6,6 +6,7 @@ MachLine will output singularity strengths, velocities, pressures, etc. on the s
 The following data are contained in the body vtk file (if the solver ran successfully and depending on input options):
 
 | Label | Type | Explanation |
+| ----- | ---- | ----------- |
 | Phi_u | Point | Total potential on the upper surface of the body. |
 | convex | Point | Whether the panels surrounding the vertex are entirely on the surface of the convex closure of the panels. |
 | mu | Point | Doublet strength. |
