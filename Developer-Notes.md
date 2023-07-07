@@ -14,12 +14,12 @@ MachLine is:
 You can read more about type-bound procedures [here](https://www.intel.com/content/www/us/en/docs/fortran-compiler/developer-guide-reference/2023-0/type-bound-procedures.html). They take a minimal amount of extra effort and are the right way to do things.
 
 ## Resources
-For learning OpenMP, [this YouTube playlist](https://youtube.com/playlist?list=PLLbPZJxtMs4ZHSamRRYCtvowRS0qIwC-I) is extremely helpful.
-* You can name ```critical``` blocks. This is very useful for some cases and highly recommended.
-
 [Here](https://www.youtube.com/playlist?list=PLpGzjcPNyBoAxRh2ATpsV_Xr2nSc8hDqs) is the series of videos made by Cory Goates to introduce members of the AeroLab to Fortran.
 
 [This webpage](https://fortranwiki.org/fortran/show/Tutorials) provides a pretty extensive list of Fortran tutorials.
+
+For learning OpenMP, [this YouTube playlist](https://youtube.com/playlist?list=PLLbPZJxtMs4ZHSamRRYCtvowRS0qIwC-I) is extremely helpful.
+* You can name ```critical``` blocks. This is very useful for some cases and highly recommended.
 
 ## Development Best Practices
 Git is an incredibly powerful tool for developing code, especially when multiple developers are involved. As such, it should be used properly. Please follow the following development guidelines when working on MachLine:
