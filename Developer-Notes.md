@@ -9,10 +9,11 @@ MachLine is:
 * Well-commented
 * Easily-extensible
 * Modular
+* Complex but not complicated
 
 You can read more about type-bound procedures [here](https://www.intel.com/content/www/us/en/docs/fortran-compiler/developer-guide-reference/2023-0/type-bound-procedures.html). They take a minimal amount of extra effort and are the right way to do things.
 
-### Resources
+## Resources
 For learning OpenMP, [this YouTube playlist](https://youtube.com/playlist?list=PLLbPZJxtMs4ZHSamRRYCtvowRS0qIwC-I) is extremely helpful.
 * You can name ```critical``` blocks. This is very useful for some cases and highly recommended.
 
