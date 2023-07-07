@@ -1,4 +1,4 @@
-<p class='alignright' >
+<p align='center' width='100%' >
 <img src="agard b pretty pressures.png" width=400 />
 <p/>
 
