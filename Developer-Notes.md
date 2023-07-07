@@ -34,7 +34,7 @@ The ```test``` branch is the staging ground for ```main```. ```test``` is where 
 Teams of developers should be doing their work on new branches separate from both ```test``` and ```main```. For example, those working on wake relaxation methods may create a branch called ```wake-dev``` to work on. Once they have finished their work, they can merge their branch with ```test```.
 
 ### Version Numbers
-When changes are made to ```main```, increment the version number. This is gone in git by executing ```git tag v<VERSION number>``` and ```git push --tags```. The version number should also be incremented in the ASCII logo in ```src/main.f90```. Big changes mean an update to the first version number (i.e. ```v3.2``` going to ```v4.0```). Small changes mean an update to the second version number (i.e. ```v3.2``` going to ```v3.3```). Also make note of changes on the [Version History](Version-History) page.
+When changes are made to ```main```, increment the version number. This is gone in git by executing ```git tag v<VERSION NUMBER>``` and ```git push --tags```. The version number should also be incremented in the ASCII logo in ```src/main.f90```. Big changes mean an update to the first version number (i.e. ```v3.2``` going to ```v4.0```). Small changes mean an update to the second version number (i.e. ```v3.2``` going to ```v3.3```). Also make note of changes on the [Version History](Version-History) page.
 
 ### Regression Tests
 Regression tests have been included for your (the developer's) benefit (see [Unit Tests](Unit-Tests)). Run them often using ```py.test test/```. If you have added a new feature, add a regression test. Keep the regression tests short and simple. The faster they are to run, the more likely future developers will be to run them.
