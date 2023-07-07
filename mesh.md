@@ -1,0 +1,1 @@
+To account for functionality that is the same between the ```surface_mesh``` and ```wake_strip``` types (both are collections of vertices and panels), a parent type called ```mesh``` was created (defined in ```mesh.f90```). It contains mostly subroutines for helping with mesh file parsing and domain of dependence calculations.
