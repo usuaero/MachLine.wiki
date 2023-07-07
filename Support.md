@@ -1,3 +1,3 @@
 Please submit any bugs and feature requests (including for clarification in the documentation) via Github ([here](https://github.com/usuaero/MachLine/issues)). If reporting a bug, please provide enough information and all necessary files to reproduce the bug.
 
-Please note that bugs and feature requests sent directly to the developers will be discarded. Github provides the best way to track issues, and our development team does not have the bandwidth to track issues manually.
+Please note that bugs and feature requests sent directly to the developers are easily overlooked. Github provides the best way to track issues, and our development team does not have the bandwidth to track issues manually.
