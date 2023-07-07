@@ -63,6 +63,8 @@ To view off-body results, the user has the option to have MachLine calculate the
 | Phi | Total potential. |
 
 ## Report File
+The report file contains general information about the case, how and when it was run, the results, and the input used.
+
 The solver status codes are as follow:
 
 | Code | Meaning |
