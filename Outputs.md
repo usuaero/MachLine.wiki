@@ -3,6 +3,26 @@ MachLine can be configured to produce several different outputs once the flow so
 ## Body Results
 MachLine will output singularity strengths, velocities, pressures, etc. on the surface of the body being analyzed. If the mesh is being mirrored and the freestream flow is not symmetric with the mesh, then the calculated results on the mirrored half of the mesh may also be exported.
 
+The following data are contained in the body vtk file (if the solver ran successfully and depending on input options):
+
+| Label | Type | Explanation |
+| Phi_u | Point | Total potential on the upper surface of the body. |
+| convex | Point | Whether the panels surrounding the vertex are entirely on the surface of the convex closure of the panels. |
+| mu | Point | Doublet strength. |
+| C_p_inc | Cell | Incompressible pressure coefficient. |
+| C_p_2nd | Cell | Second-order pressure coefficient. |
+| C_p_ise | Cell | Isentropic pressure coefficient. |
+| C_p_sln | Cell | Slender-body pressure coefficient. |
+| C_p_lin | Cell | Linear pressure coefficient. |
+| N_discontinuous_edges | Cell | Number of edges of each panel which are considered discontinuous for the higher-order singularity distributions. |
+| centroid | Cell | Location of the centroid of each panel. |
+| dC_f | Cell | Dimensionless force vector acting on each panel due to external pressures. |
+| distribution_order | Cell | Order of the singularity distribution on each panel (1: lower-order, 2: higher-order). |
+| inclination | Cell | Panel inclination (1: subinclined, -1: superinclined). |
+| normals | Cell | Panel normal vector. |
+| sigma | Cell | Source strength. |
+| v | Cell | Outer surface (total) velocity. |
+
 The reported surface velocities are always evaluated at the centroid of each panel. The surface pressures are the average across each panel.
 
 ## Control Point Results
