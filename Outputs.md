@@ -65,6 +65,58 @@ To view off-body results, the user has the option to have MachLine calculate the
 ## Report File
 The report file contains general information about the case, how and when it was run, the results and timing, and the input used.
 
+The structure of the report file (assuming the run was successful) is as follows:
+
+```json
+{
+    "info" : {
+        "generated_by" : "MachLine (c) 2023 USU Aerolab",
+        "executed" : <EXECUTION DATE AND TIME>
+    },
+    "mesh_info" : {
+        "N_body_panels" : <NUMBER OF PANELS ON THE BODY>,
+        "N_body_vertices" : <NUMBER OF VERTICES (INCLUDING CLONES ALONG WAKE-SHEDDING EDGES) ON THE BODY>,
+        "N_wake_panels" : <NUMBER OF PANELS ON THE WAKE>,
+        "average_characteristic_length" : <AVERAGE CHARACTERISTIC LENGTH (SQUARE ROOT OF PANEL AREA) FOR THE BODY>
+    },
+    "solver_results" : {
+        "solver_status_code" : <STATUS CODE, SEE BELOW>,
+        "system_dimension" : <SIZE OF THE LINEAR SYSTEM SOLVED>,
+        "timing" : {
+            "system_sorting" : <TIME TAKEN TO SORT THE LINEAR SYSTEM>,
+            "preconditioner" : <TIME TAKEN TO PRECONDITION THE LINEAR SYSTEM>,
+            "matrix_solver" : <TIME TAKEN TO SOLVE THE LINEAR SYSTEM>
+        },
+        "iterations" : <TOTAL ITERATIONS USED BY LINEAR SOLVER (IF ITERATIVE)>,
+        "residual" : {
+            "max" : <MAXIMUM RESIDUAL OF ANY ONE LINE OF THE SYSTEM OF EQUATIONS>,
+            "norm" : <NORM OF THE RESIDUAL VECTOR Ax-b>
+        }
+    },
+    "pressure_calculations" : {
+        "incompressible_rule" : {
+            "max" : <MAXIMUM PRESSURE ANYWHERE ON THE BODY USING THE INCOMPRESSIBLE RULE>,
+            "min" : <MINIMUM PRESSURE ANYWHERE ON THE BODY USING THE INCOMPRESSIBLE RULE>
+        }
+    },
+    "total_forces" : {
+        "Cx" : <TOTAL FORCE IN THE X DIRECTION>,
+        "Cy" : <TOTAL FORCE IN THE Y DIRECTION>,
+        "Cz" : <TOTAL FORCE IN THE Z DIRECTION>
+    },
+    "total_moments" : {
+        "CMx" : <TOTAL MOMENT ABOUT THE X AXIS>,
+        "CMy" : <TOTAL MOMENT ABOUT THE Y AXIS>,
+        "CMz" : <TOTAL MOMENT ABOUT THE Z AXIS>
+    },
+    "input" : {
+        <INPUT AS SUPPLIED TO MACHLINE>
+        ...
+    },
+    "total_runtime" : <TOTAL (WALL) TIME REQUIRED TO RUN MACHLINE>
+}
+```
+
 The solver status codes are as follow:
 
 | Code | Meaning |
