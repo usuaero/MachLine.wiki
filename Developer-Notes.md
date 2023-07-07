@@ -22,26 +22,25 @@ For learning OpenMP, [this YouTube playlist](https://youtube.com/playlist?list=P
 * You can name ```critical``` blocks. This is very useful for some cases and highly recommended.
 
 ## Development Best Practices
-Git is an incredibly powerful tool for developing code, especially when multiple developers are involved. As such, it should be used properly. Please follow the following development guidelines when working on MachLine:
+Git and Github are incredibly powerful tools for developing code, especially when multiple developers are involved. As such, they should be used properly. Please follow the following development guidelines when working on MachLine:
 
 ### Main Branch
 The ```main``` branch is production code. Think of this as what we're putting on the shelves for customers. Any code that gets to ```main``` should be thoroughly tested, debugged, commented, and **maintainable**. Changes to ```main``` should be made relatively infrequently.
 
-### Version Numbers
-When changes are made to ```main```, increment the version number. This is gone in git by executing ```git tag v<VERSION number>``` and ```git push --tags```. The version number should also be incremented in the ASCII logo in ```src/main.f90```. Big changes mean an update to the first version number (i.e. ```v3.2``` going to ```v4.0```). Small changes mean an update to the second version number (i.e. ```v3.2``` going to ```v3.3```). Also make note of changes on the [Version History](Version-History) page.
-
 ### Test Branch
 The ```test``` branch is the staging ground for ```main```. ```test``` is where individual developers can merge and test their respective changes to the code before pushing to ```main```. However, ```test``` should not be used for active development.
 
+### Development Branches
+Teams of developers should be doing their work on new branches separate from both ```test``` and ```main```. For example, those working on wake relaxation methods may create a branch called ```wake-dev``` to work on. Once they have finished their work, they can merge their branch with ```test```.
+
+### Version Numbers
+When changes are made to ```main```, increment the version number. This is gone in git by executing ```git tag v<VERSION number>``` and ```git push --tags```. The version number should also be incremented in the ASCII logo in ```src/main.f90```. Big changes mean an update to the first version number (i.e. ```v3.2``` going to ```v4.0```). Small changes mean an update to the second version number (i.e. ```v3.2``` going to ```v3.3```). Also make note of changes on the [Version History](Version-History) page.
 
 ### Regression Tests
 Regression tests have been included for your (the developer's) benefit (see [Unit Tests](Unit-Tests)). Run them often using ```py.test test/```. If you have added a new feature, add a regression test. Keep the regression tests short and simple. The faster they are to run, the more likely future developers will be to run them.
 
 Sometimes you will make changes to the code that intentionally break previous regression tests. Only update old regression tests after you have thoroughly tested the new code and are confident of the new results.
 
-
-### Development Branches
-Teams of developers should be doing their work on new branches separate from both ```test``` and ```main```. For example, those working on wake relaxation methods may create a branch called ```wake-dev``` to work on. Once they have finished their work, they can merge their branch with ```test```.
 ### Merging
 When merging, always merge into your branch first, and then update the other branch. For example, if I've been working on a new feature on the branch ```wake-dev``` and want to merge my new code into ```test```, I would first (while on the ```wake-dev``` branch) execute ```git merge test```. This merges ```test``` into the branch I am working on but leaves ```test``` as it was. I can then resolve any merge conflicts and test the code on my branch. Once I am confident that the merge worked and everything is running properly, then I can commit the merge, checkout ```test```, and execute ```git merge wake-dev``` to pull the changes made to ```wake-dev``` into ```test```. I will then double-check everything again before pushing to the Github repository.
 
