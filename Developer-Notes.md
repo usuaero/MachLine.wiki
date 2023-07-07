@@ -24,13 +24,13 @@ For learning OpenMP, [this YouTube playlist](https://youtube.com/playlist?list=P
 ## Development Best Practices
 Git and Github are incredibly powerful tools for developing code, especially when multiple developers are involved. As such, they should be used properly. Please follow the following development guidelines when working on MachLine:
 
-### Main Branch
+### Git Branches
+Branches in Git allow for efficiently separating and bringing together different thrust of development. MachLine has two branches, ```main``` and ```test``` that always exist. Other branches may be created and destroyed as needed.
+
 The ```main``` branch is production code. Think of this as what we're putting on the shelves for customers. Any code that gets to ```main``` should be thoroughly tested, debugged, commented, and **maintainable**. Changes to ```main``` should be made relatively infrequently.
 
-### Test Branch
 The ```test``` branch is the staging ground for ```main```. ```test``` is where individual developers can merge and test their respective changes to the code before pushing to ```main```. However, ```test``` should not be used for active development.
 
-### Development Branches
 Teams of developers should be doing their work on new branches separate from both ```test``` and ```main```. For example, those working on wake relaxation methods may create a branch called ```wake-dev``` to work on. Once they have finished their work, they can merge their branch with ```test```.
 
 ### Version Numbers
