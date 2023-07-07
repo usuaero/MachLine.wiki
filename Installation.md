@@ -40,4 +40,5 @@ The Makefile has several compilation options:
 | ```debug``` | Parallel compilation with some helpful flags added for debugging. Should be used by developers. |
 | ```wall``` | ```debug``` on steroids. Makes the compiler tell you everything you've even thought about doing wrong. Very helpful for cleaning up unused variables. Not recommended for everyday developing. |
 | ```serial``` | Standard compilation in serial (i.e. doesn't include the OpenMP flag). |
+| ```debug-serial``` | Same as ```debug``` but without the OpenMP flag. |
 | ```clean``` | Removes all compiled files. |
