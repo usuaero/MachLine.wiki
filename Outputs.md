@@ -27,17 +27,23 @@ The following data are contained in the body vtk file (if the solver ran success
 The reported surface velocities are always evaluated at the centroid of each panel. The surface pressures are the average across each panel.
 
 ## Control Point Results
-To solve the Dirichlet formulations, MachLine places a number of control points inside the configuration and enforces certain conditions at these control points. If specified, MachLine will output the type of condition enforced at each control point and the residual in the linear system at that control point. The conditions which may be enforced at the control points are:
+To solve the Dirichlet formulations, MachLine places a number of control points inside the configuration and enforces certain conditions at these control points.
+
+The following data are contained in the control point vtk file (if the solver ran successfully and depending on input options):
+
+| Label | Type | Explanation |
+| ----- | ---- | ----------- |
+| BC_type | Point | Which boundary condition is being enforced at each control point (explained below). |
+| residual | Point | The residual of the computed solution at each control point. |
+
+The conditions which may be enforced at the control points are:
 
 | BC_type | Description |
 | ------- | ----------- |
-| 1 | Zero perturbation potential. |
+| 1 | Zero perturbation potential (for the Morino formulation). |
 | 2 | Inner potential for source-free formulation. |
 | 3 | Zero perturbation mass flux (linearized). |
 | 4 | Doublet strength matching. |
-
-
-
 
 ## Wake Results
 For lifting flows, MachLine will generate a wake mesh emanating from sharp trailing edges. This mesh is separate from the body mesh and so is exported separately. MachLine will export the shape of the wake and the doublet strength on the wake. Due to the nature of the wake, only one wake is ever generated, regardless of mesh mirroring and flow symmetry.
