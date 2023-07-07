@@ -11,7 +11,7 @@ In supersonic flows, influences do not propagate upstream. Thus, in many cases, 
 
 How exactly MachLine models the wake is set in the input file, described [here](Input-File-Structure#Geometry).
 
-## Formulations
+## Boundary Condition Formulations
 There are many formulations for enforcing the zero-normal-mass-flux boundary condition in panel methods. Two have been implemented in MachLine: the Morino and source-free formulations. The formulation is specified in the input file, described [here](Input-File-Structure#Solver).
 
 ### Morino Formulation
