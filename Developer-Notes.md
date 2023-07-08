@@ -66,8 +66,6 @@ The ```src/``` directory contains modules specific to MachLine that are not like
 
 [Panel Module](panel)
 
-[Edge Module](edge)
-
 [Base Geometry Module](base_geom)
 
 [Flow Module](flow)
