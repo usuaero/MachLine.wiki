@@ -11,7 +11,9 @@ Some properties are not affected by mirroring, such as the panel area. In additi
 For many procedures bound to the panel type, an argument is whether the panel is to be mirrored.
 
 ## ```integrals``` Type
-```integrals``` stores the F(M,N,K) and H(M,N,K) integrals necessary for calculating the source and doublet influences of a panel on a point.
+```integrals``` stores the F(M,N,K) and H(M,N,K) integrals necessary for calculating the source and doublet influences of a panel on a point. Not all of these are always used. For example, velocity influence coefficients require more integrals than potential influence coefficients. Also, if the panel is known to not have sources, then the integrals associated with source influence coefficients will never be calculated.
 
 ## ```dod``` Type
-```dod``` stores information telling if/how a given panel falls in the domain of dependence of a given point. This is used only for supersonic calculations.
+```dod``` stores information telling if/how a given panel falls in the domain of dependence of a given point. It stores a logical ```in_dod`` telling whether the panel intersects the DoD at all and a logical array telling whether each edge intersects the DoD. Whether vertices intersect the DoD is not stored as this information is easily calculated from the influence geometric parameters.
+
+This is used only for supersonic calculations.
