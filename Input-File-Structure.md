@@ -45,7 +45,8 @@ example_input.json
     "output": {
         "body_file": "swept_wing_result.vtk",
         "wake_file": "wake_result.vtk",
-        "control_point_file": "control_point_result.vtk"
+        "control_point_file": "control_point_result.vtk",
+        "report_file": "report.json"
     }
 }
 ```
