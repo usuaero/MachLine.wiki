@@ -60,6 +60,7 @@ To maintain a consistent code format, follow these guidelines:
 * Module names should always end in ```_mod```.
 * Use underscores for separating words within variable and procedure names. Do not use camel case.
 * Whitespace, whitespace, and more whitespace. Lines of code are free, so use them.
+* Fortran doesn't care about character case, so just keep things lowercase unless you have a reason not to.
 
 ## Source Code Exposition
 On each of the following pages, we've tried to make notes about each of the modules present in the MachLine source code. The source code is divided between the ```src/``` and ```common/``` directories. The idea is to keep code unique to MachLine in ```src/``` and more generally-usable code in ```common/```.
