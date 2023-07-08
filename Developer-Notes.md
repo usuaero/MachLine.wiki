@@ -50,6 +50,17 @@ If a bug is found that needs to be fixed ASAP, create a new branch off of ```tes
 ### Documentation
 Keep the Wiki up to date. Bad documentation is what kills a code.
 
+### Code Formatting
+To maintain a consistent code format, follow these guidelines:
+
+* Use indenting to highlight code blocks (i.e. do loops, if/else statements, etc.).
+* Leave two blank lines between type, subroutine, and function definitions.
+* Always use ```implicit none```.
+* For type-bound procedures, the naming should be: ```procedure :: <PROCEDURE_NAME> => <TYPE_NAME>_<PROCEDURE_NAME>```. For example, if I want to bind a function ```get_area``` to the ```panel``` type, I should name that function ```panel_get_area``` within the module and bind it using ```procedure :: get_area => panel_get_area```.
+* Module names should always end in ```_mod```.
+* Use underscores for separating words within variable and procedure names. Do not use camel case.
+* Whitespace, whitespace, and more whitespace. Lines of code are free, so use them.
+
 ## Source Code Exposition
 On each of the following pages, we've tried to make notes about each of the modules present in the MachLine source code. The source code is divided between the ```src/``` and ```common/``` directories. The idea is to keep code unique to MachLine in ```src/``` and more generally-usable code in ```common/```.
 
