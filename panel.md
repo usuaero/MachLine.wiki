@@ -10,6 +10,13 @@ Some properties are not affected by mirroring, such as the panel area. In additi
 
 For many procedures bound to the panel type, an argument is whether the panel is to be mirrored.
 
+### Influence Calculations
+For a panel, several subroutines are used in determining its influence on a given point in the flow. The most basic of these are ```calc_potential_influences``` and ```calc_velocity_influences```. These return vectors (or matrix for velocities) of influences that must be dotted with the vector of source or doublet strengths in order to calculate the actual induced potential or velocity.
+
+When the source and doublet strengths are initially unknown, these vectors (or matrices) are used directly (i.e. without dotting with the vector of source and doublet strengths) and their elements added into the AIC matrix. Once the source and doublet strengths are known, however, these may be dotted with the vectors of source and doublet strengths to determine the induced potentials and velocities. This is what is done in the subroutines ```calc_potentials``` and ```calc_velocities```. Note that these subroutines require the source and doublet strength vectors from the entire mesh as arguments. The source and doublet strength vectors for each panel are assembled using ```get_source_strengths``` and ```get_doublet_strengths```, respectively.
+
+Similar to ```get_source_strengths``` and ```get_doublet_strengths```, the functions ```get_source_parameters``` and ```get_doublet_parameters``` may be used to obtain the source and doublet distribution parameters based on the given vectors of source and doublet strengths for the entire mesh. These functions are primarily used to determine the local jump in velocity across a panel within the function ```get_velocity_jump```.
+
 ## ```integrals``` Type
 ```integrals``` stores the F(M,N,K) and H(M,N,K) integrals necessary for calculating the source and doublet influences of a panel on a point. Not all of these are always used. For example, velocity influence coefficients require more integrals than potential influence coefficients. Also, if the panel is known to not have sources, then the integrals associated with source influence coefficients will never be calculated.
 
