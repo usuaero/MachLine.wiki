@@ -1,1 +1,3 @@
-To get started with MachLine, first visit the [Installation](Installation) page. You can then check out [Running MachLine](Running-MachLine) for instructions on how to run your cases. You can also look at some of the example input files stored in ```examples/```.
+To get started with MachLine, first visit the [Installation](Installation) page. Then check out [Running MachLine](Running-MachLine) for instructions on how to run your cases.
+
+As part of the MachLine repository, there is an ```examples/``` directory. This directory contains several examples of meshes and input files that can be run directly. You can also copy the input files and modify them as a starting point for your own projects.
