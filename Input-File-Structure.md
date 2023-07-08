@@ -3,7 +3,7 @@ Currently, MachLine is run through the command line only. When the executable is
 ## Units and Coordinates
 Before proceeding, we should note that MachLine is ignorant of any units of measure. It assumes that the user has given the inputs and will parse the results using a coherent unit system.
 
-MachLine also has no native coordinate system. It simply uses the coordinates the mesh uses.
+MachLine also has no native coordinate system. It simply uses the coordinates of the mesh. Thus, in the output, the force coefficient ```Cx``` denotes the nondimensional force acting in the mesh x-direction, ```CMx``` denotes the nondimensional moment about the mesh x-axis, and so forth.
 
 ## Example Input
 MachLine uses the common JSON file format for input. JSON files have a nested dictionary structure, where information is stored in key-value pairs. A basic MachLine input file looks like the following:
