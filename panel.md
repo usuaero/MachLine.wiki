@@ -3,6 +3,9 @@ The panel module (```panel_mod```) is contained in ```panel.f95```. It contains 
 ## ```panel``` Type
 ```panel``` contains all information about a given panel and procedures for calculating the panel's geometry and influence. This type is the most extensive of all types within MachLine. As such, some aspects of its behavior bear explaining.
 
+### Awareness
+Each panel know whether it has sources, whether it is in the wake, and what its distribution order is. it also knows the indices of all its neighbor panels.
+
 ### Mirroring
 When the user specifies in the input that the mesh is to be mirrored, MachLine does not explicitly create more panels. Rather, ```init_mirror``` is called for each panel. As part of this subroutine, the mirrored properties of each panel are calculated and stored. Thus, if the mesh is mirrored, each panel will store its centroid and the centroid of its mirror (```centr``` and ```centr_mir```), the transformation from global to local-scaled coordinates for both the original panel and the mirror (```A_g_to_ls``` and ```A_g_to_ls_mir```), etc.
 
