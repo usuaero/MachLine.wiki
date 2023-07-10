@@ -9,7 +9,6 @@ MachLine is:
 * Well-commented
 * Easily-extensible
 * Modular
-* Complex but not complicated
 
 You can read more about type-bound procedures [here](https://www.intel.com/content/www/us/en/docs/fortran-compiler/developer-guide-reference/2023-0/type-bound-procedures.html). They take a minimal amount of extra effort and are the right way to do things.
 
