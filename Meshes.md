@@ -8,13 +8,10 @@ Currently, thin-wing representations are not possible in MachLine due to how Dir
 MachLine can only handle triangular panels. Mesh files containing higher-order polygons will be rejected.
 
 ## Allowable Mesh Types
-For all these mesh types, MachLine is only able to read in ASCII. Binary files are not allowed.
+For all these mesh types, MachLine is only able to read in ASCII. Binary files are not currently allowed.
 
-### VTK
-MachLine can read in a .vtk mesh file. Certain types of .vtk files define multiple points per line in the ```POINTS``` section. MachLine does not detect this, and so such mesh files are not allowed. The .vtk file should have only one point defined per line.
+The following mesh types may be given to MachLine:
 
-### STL
-MachLine can read in a .stl mesh file. The .stl files are the least efficient way to read in a mesh and will run slowest of the capabilities available in MachLine.
-
-### TRI
-MachLine can read in a .tri mesh file. There are known issues with .tri files which are currently being looked into.
+* VTK (versions 3, 4, and 5) Certain types of .vtk files define multiple points per line in the ```POINTS``` section. MachLine does not detect this, and so such mesh files are not allowed. The .vtk file should have only one point defined per line.
+* STL
+* TRI
