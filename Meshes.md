@@ -1,4 +1,4 @@
-This page describes the types of meshes which can be used by MachLine and some tips for creating realiable meshes.
+MachLine operates on unstructured meshes and can read in several different formats.
 
 ## General Tips
 MachLine meshes should be watertight. One exception to this is in supersonic flow. Since influences do not propagate upstream in supersonic flow, aft-facing blunt faces (such as the base of a missile) may be left open (unpaneled), and the solution quality will not be negatively affected. In all other cases, supplying a non-watertight mesh to MachLine may result in poor results.
