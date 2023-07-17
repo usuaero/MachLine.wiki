@@ -14,4 +14,4 @@ The following mesh types may be given to MachLine:
 
 * VTK (versions 3, 4, and 5) Certain types of .vtk files define multiple points per line in the ```POINTS``` section. MachLine does not detect this, and so such mesh files are not allowed. The .vtk file should have only one point defined per line.
 * STL
-* TRI
+* .tri
