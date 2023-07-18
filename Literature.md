@@ -6,6 +6,7 @@ The following sources deal specifically with the development of MachLine itself:
 * Goates, C., Houser, A., and Hunsaker, D., "Implementation of MachLine: A Subsonic-Supersonic, Unstructured Panel Method," SciTech Forum, AIAA, National Harbor, MD, 2023.
 * Houser, A. M., Goates, C. D., and Hunsaker, D. F., "Evaluation of the MachLine Subsonic-Supersonic Panel Code Against Experimental Results." SciTech Forum, AIAA, National Harbor, MD, 2023.
 * Goates, C. and Hunsaker, D., "Development of a Subsonic-Supersonic, Unstructured Panel Method," AIAA SciTech Conference, San Diego, CA, 2022. (Note the pilot code is referred to in this work as TriPan. The name was changed after publication to avoid confusion with a separate aerodynamic code.)
+
 These works represent a work in progress. For the best information regarding the theory and implementation of MachLine, the latest works should be consulted.
 
 Some excellent introductory works are:
