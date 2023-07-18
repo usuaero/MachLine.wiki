@@ -64,6 +64,8 @@ To maintain a consistent code format, follow these guidelines:
 ## Source Code Exposition
 On each of the following pages, we've tried to make notes about each of the modules present in the MachLine source code. The source code is divided between the ```src/``` and ```common/``` directories. The idea is to keep code unique to MachLine in ```src/``` and more generally-usable code in ```common/```.
 
+To truly understand some aspects of the source code (such as boundary conditions, influence calculations, etc.), it is best to have a thorough understanding of the theory of MachLine. This theory is presented in the sources listed on the [Literature Page](Literature).
+
 ### ```src/```
 The ```src/``` directory contains modules specific to MachLine that are not likely to find application elsewhere.
 
