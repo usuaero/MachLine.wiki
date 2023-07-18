@@ -7,6 +7,8 @@ Currently, thin-wing representations are not possible in MachLine due to how Dir
 
 MachLine can only handle triangular panels. Mesh files containing higher-order polygons will be rejected.
 
+While meshes for MachLine are not structured, the arrangement and size of panels in the mesh should be fairly regular. Significant irregularities in the mesh may cause erroneous flow predictions.
+
 ## Allowable Mesh Types
 For all these mesh types, MachLine is only able to read in ASCII. Binary files are not currently allowed.
 
