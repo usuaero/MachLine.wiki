@@ -17,6 +17,8 @@ California Polytechnic State University, San Luis Obispo, 2019.
 
 The following sources deal specifically with the development of MachLine itself:
 
+* Goates, C., *Development, Implementation, and Optimization of a Modern, Subsonic/Supersonic Panel Method*, PhD Dissertation, Utah State University, 2023.
+
 * Goates, C. and Hunsaker, D., "Development of a Subsonic-Supersonic, Unstructured Panel Method," AIAA SciTech Conference, San Diego, CA, 2022. (Note the pilot code is referred to in this work as TriPan. The name was changed after publication to avoid confusion with a separate aerodynamic code.)
 
 * Goates, C., Houser, A., and Hunsaker, D., "Implementation of MachLine: A Subsonic-Supersonic, Unstructured Panel Method," SciTech Forum, AIAA, National Harbor, MD, 2023 (under review).
