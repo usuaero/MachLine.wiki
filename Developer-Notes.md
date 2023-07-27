@@ -13,6 +13,8 @@ MachLine is:
 You can read more about type-bound procedures [here](https://www.intel.com/content/www/us/en/docs/fortran-compiler/developer-guide-reference/2023-0/type-bound-procedures.html). They take a minimal amount of extra effort and are the right way to do things.
 
 ## Resources
+Start with [this video](https://vimeo.com/279286109). It is a phenomenal, high-level introduction to Fortran programming.
+
 [Here](https://www.youtube.com/playlist?list=PLpGzjcPNyBoAxRh2ATpsV_Xr2nSc8hDqs) is the series of videos made by Cory Goates to introduce members of the AeroLab to Fortran.
 
 [This webpage](https://fortranwiki.org/fortran/show/Tutorials) provides a pretty extensive list of Fortran tutorials.
