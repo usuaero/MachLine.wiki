@@ -116,3 +116,5 @@ The ```test``` branch is where all new features should be added, but the documen
 * Control point offset types
 * Subsonic off-body velocities
 * 5 deg default MCA
+* Neumann, doublet-only, least-squares, mass-flux BC (control point offset has no effect)
+* Neumann, doublet-only, least-squares, velocity BC
