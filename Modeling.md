@@ -20,6 +20,10 @@ With the Morino formulation, the inner perturbation potential is chosen to be ze
 ### Source-Free Formulation
 With the source-free formulation, the inner total potential is chosen to be zero. The choice means that the source strengths are all zero, meaning source contributions never have to be calculated. As with the Morino formulation, a set of control points is placed within the body and the doublet strengths are solved for such that the total potential inside the configuration will result in zero mass flux on the boundary.
 
+### Neumann Mass-Flux
+
+### Neumann Velocity
+
 ## Matrix Solvers
 Application of the Morino or source-free formulation results in the formation of a linear system of equations, the solution of which entirely specifies the flow about the configuration. This linear system may be solved using a variety of matrix solvers. Those implemented in MachLine are described here. Broadly, we may subdivide them into direct and iterative solvers.
 
