@@ -21,8 +21,12 @@ With the Morino formulation, the inner perturbation potential is chosen to be ze
 With the source-free formulation, the inner total potential is chosen to be zero. The choice means that the source strengths are all zero, meaning source contributions never have to be calculated. As with the Morino formulation, a set of control points is placed within the body and the doublet strengths are solved for such that the total potential inside the configuration will result in zero mass flux on the boundary.
 
 ### Neumann Mass-Flux
+The Neumann mass-flux formulation enforces zero normal mass flux on the surface of the configuration using only doublets. Note that the mass flux is linearized. The control points for this formulation are placed at each panel centroid. Since this is a doublet-only formulation, the control points may be placed exactly on the panel centroids, as the mass flux is continuous through a panel.
+
+For a typical unstructured mesh using triangular panels, there are approximately twice as many panels as there are vertices. Since the doublet strengths are defined at the panel vertices, the resulting system of equations is over-determined, and a least-squares solution is required. Because of this, the residuals for the solved system of equations are often much larger than with the Dirichlet formulations (on the order of 1e-3).
 
 ### Neumann Velocity
+The Neumann velocity formulation enforces zero normal velocity on the surface of the configuration using only doublets. Since the velocity is not continuous through a panel, the control points must be placed slightly above the panel centroids. This offset is set using the "control_point_offset" option in the input. Again, a least-squares solution is required for the over-determined system. This formulation is still in testing and does not typically produce as good of results as the Neumann mass-flux formulation. However, for incompressible flows, the two should produce almost identical results.
 
 ## Matrix Solvers
 Application of the Morino or source-free formulation results in the formation of a linear system of equations, the solution of which entirely specifies the flow about the configuration. This linear system may be solved using a variety of matrix solvers. Those implemented in MachLine are described here. Broadly, we may subdivide them into direct and iterative solvers.
