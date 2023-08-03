@@ -44,6 +44,7 @@ The conditions which may be enforced at the control points are:
 | 2 | Inner potential for source-free formulation. |
 | 3 | Zero perturbation mass flux (linearized). |
 | 4 | Doublet strength matching. |
+| 5 | Zero normal velocity. |
 
 ## Wake Results
 For lifting flows, MachLine will generate a wake mesh emanating from sharp trailing edges. This mesh is separate from the body mesh and so is exported separately. MachLine will export the shape of the wake and the doublet strength on the wake. Due to the nature of the wake, only one wake is ever generated, regardless of mesh mirroring and flow symmetry.
