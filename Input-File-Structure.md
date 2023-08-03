@@ -149,7 +149,7 @@ The available options for these parameters are as follows:
 
 | Key | Value Type | Required or Optional | Allowable Values | Default Value | Description |
 | --- | ---------- | -------------------- | ---------------- | ------------- | ----------- |
-| formulation | string | optional | morino, source-free | morino | Specifies the formulation which is to be used for enforcing boundary conditions. You can learn more about these formulations [here](Modeling#Formulations). |
+| formulation | string | optional | dirichlet-morino, dirichlet-source-free, neumann-mass-flux, neumann-velocity | dirichlet-morino | Specifies the formulation which is to be used for enforcing boundary conditions. You can learn more about these formulations [here](Modeling#Formulations). |
 | control_point_offset | float | optional | positive | 1e-7 | Distance at which control points are to be offset from the body surface. The direction of offset is dependent upon the formulation. As such, this value should always be positive. |
 | control_point_offset_type | string | optional | 'direct', 'local' | 'direct' | Method for offsetting control points from the mesh surface. 'direct' specifies the length of offset directly. If 'local' is selected (not recommended), then the offset given above is the ratio of the offset distance to the average of all neighboring edge lengths. |
 | run_checks | logical | optional | true, false | false | Specifies whether certain checks as to the solvability of the specified problem are to be made. Useful when debugging. |
