@@ -9,3 +9,10 @@ The purpose of this page is to track *major* changes between versions of MachLin
 
 # v3.1
 * Fixed bugs with higher-order moment calculations.
+
+# v4.0
+* Changed formulation names from "morino" and "source-free" to "dirichlet-morino" and "dirichlet-source-free".
+* Updated control point placement to be based off of either a global offset length or a ratio to local panel geometry. Global specification (option "direct") is default. Provides better results and less mesh dependency.
+* Off-body velocity calculations for both subsonic and supersonic flows.
+* Updated the default maximum continuity angle to be 5 degrees, which has shown better results than the previous default of 45 degrees.
+* Added Neumann boundary conditions for both zero normal velocity and zero normal linearized mass flux. The latter is more reliable.
