@@ -62,6 +62,12 @@ To view off-body results, the user has the option to have MachLine calculate the
 | phi_s | Source-induced perturbation potential. |
 | phi | Perturbation potential. |
 | Phi | Total potential. |
+| v_inf_x, v_inf_y, v_inf_z | Freestream velocity. |
+| v_d_x, v_d_y, v_d_z | Doublet-induced velocity perturbation. |
+| v_s_x, v_s_y, v_s_z | Source-induced velocity perturbation. |
+| v_x, v_y, v_z | Velocity pertubation. |
+| V_x, V_y, V_z | Total velocity. |
+| V | Total velocity magnitude. |
 
 ## Report File
 The report file contains general information about the case, how and when it was run, the results and timing, and the input used.
