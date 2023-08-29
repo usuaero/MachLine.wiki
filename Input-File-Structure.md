@@ -26,7 +26,7 @@ example_input.json
         }
     },
     "solver": {
-        "formulation": "morino"
+        "formulation": "dirichlet-morino"
     },
     "post_processing" : {
         "pressure_for_forces": "prandtl-glauert",
