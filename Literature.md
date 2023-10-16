@@ -2,7 +2,7 @@ MachLine is the product of decades of research into high-speed aerodynamics and 
 
 The following sources deal specifically with the development of MachLine itself:
 
-* Goates, C., *Development, Implementation, and Optimization of a Modern, Subsonic/Supersonic Panel Method*, PhD Dissertation, Utah State University, 2023.
+* Goates, C., *Development, Implementation, and Optimization of a Modern, Subsonic/Supersonic Panel Method*, PhD Dissertation, Utah State University, 2023. May be downloaded [here](https://digitalcommons.usu.edu/etd2023/30/).
 * Goates, C., Houser, A., and Hunsaker, D., "Implementation of MachLine: A Subsonic-Supersonic, Unstructured Panel Method," SciTech Forum, AIAA, National Harbor, MD, 2023.
 * Houser, A. M., Goates, C. D., and Hunsaker, D. F., "Evaluation of the MachLine Subsonic-Supersonic Panel Code Against Experimental Results." SciTech Forum, AIAA, National Harbor, MD, 2023.
 * Goates, C. and Hunsaker, D., "Development of a Subsonic-Supersonic, Unstructured Panel Method," AIAA SciTech Conference, San Diego, CA, 2022. (Note the pilot code is referred to in this work as TriPan. The name was changed after publication to avoid confusion with a separate aerodynamic code.)
