@@ -1,5 +1,11 @@
 This page discusses some aspects of flow modeling using MachLine.
 
+## Superinclined Panels (Applicable to Supersonic Simulations Only)
+Superinclined panels are panels that are inclined to the freestream vector at an angle greater than the Mach angle. The fundamental nature of the panel method problem changes on superinclined panels, *and superinclined panels cannot currently be modeled by MachLine*. This has a few practical implications:
+
+* The nose on a realistic configuration is typically rounded or blunted, leading to superinclined panels right at the tip. These must be removed by "sharpening" the nose before running the mesh through MachLine.
+* Features such as jet and rocket nozzles should be left open (yes, the mesh will no longer be watertight) rather than modeling some kind of inner geometry or just closing the outlet with a flat plane of panels. This will not cause issues as long as the streamwise location where the outlet ends (i.e. where the mesh panels abut empty space) is aft of the rest of the configuration.
+
 ## Wakes
 Wakes are sheets of vorticity shed aft of lifting surfaces. In potential flow, wakes are sheets of varying doublet strength (vorticity) representing the inviscid limit of the true viscous wake shed by the lifting surface. This shed vorticity is responsible for downwash on the lifting surface, which reduces lift and produces induced drag.
 
