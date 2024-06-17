@@ -158,7 +158,7 @@ The available options for these parameters are as follows:
 | tolerance | float | optional | arbitrary | 1e-10 | Norm of the residual at which the iterative matrix solvers will terminate. |
 | block_size | integer | optional | arbitrary | 100 | Block size for performing block iterative matrix solvers. |
 | max_iterations | integer | optional | arbitrary | 1000 | Maximum number of iterations for the iterative matrix solvers. |
-| precondition | string | optional | NONE, DIAG | DIAG | Specifies the preconditioning method to use on the linear system. DIAG will precondition the system with the diagonal elements of A. |
+| preconditioner | string | optional | NONE, DIAG | DIAG | Specifies the preconditioning method to use on the linear system. DIAG will precondition the system with the diagonal elements of A. |
 | write_A_and_b | logical | optional | true, false | false | If set to true, MachLine will write out the linear system to the files "A_mat.txt" and "b_vec.txt". Useful when debugging. |
 | sort_system | logical | optional | true, false | true | Specifies whether the linear system of equations should be sorted based on vertex location. This is necessary for the QRUP and FQRUP solvers. It may also positively affect the performance of other solvers, and so is perfromed by default. |
 
